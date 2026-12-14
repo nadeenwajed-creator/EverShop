@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
@@ -25,8 +26,8 @@ export default function Navbar() {
                 </Typography>
 
                 <Box sx={{ display: 'flex', gap: 2 }}>
-                    <Button>Home</Button>
-                    <Button>Shop</Button>
+                   <Button component={Link} to="/"> Home </Button>
+                   <Button component={Link} to="/shop"> Shop </Button>
                     <Button>Categories</Button>
                 </Box>
 
@@ -39,7 +40,7 @@ export default function Navbar() {
                         <PersonOutlineIcon />
                     </IconButton>
 
-                    <Button variant="outlined">
+                    <Button    component={Link} to="/login" variant="outlined">
                         Sign In
                     </Button>
                 </Box>
