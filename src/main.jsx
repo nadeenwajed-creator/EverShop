@@ -5,6 +5,11 @@ import CssBaseline from '@mui/material/CssBaseline'
 import theme from './theme.js'
 import App from './App.jsx'
 import './index.css'
+//font
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
