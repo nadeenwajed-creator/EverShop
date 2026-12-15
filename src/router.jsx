@@ -5,6 +5,7 @@ import Home from './assets/Home/Home';
 import Login from './assets/Login/Login';
 import Register from './assets/Register/Register';
 import Shop from './pages/Shop';
+import ProductDetails from './pages/ProductDetails';
 
 const router = createBrowserRouter([
     {
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
             {
                 path: 'shop',
                 element: <Shop />
+            },
+            {
+                path: 'products/:id',
+                element: <ProductDetails />
             }
         ]
     },

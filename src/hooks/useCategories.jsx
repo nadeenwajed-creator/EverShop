@@ -10,11 +10,27 @@ export const useCategories = () => {
             {
                 headers: {
                     'Accept-Language': 'en'
+                },
+                params: {
+                    page: 1,
+                    limit: 100
                 }
             }
         );
 
-        return response.data.response.data;
+        const categories = response.data?.response?.data;
+        if (!Array.isArray(categories) || categories.some(category =>
+            !category || !['string', 'number'].includes(typeof category.id)
+            || !String(category.id).trim()
+            || typeof category.name !== 'string' || !category.name.trim()
+        )) {
+            throw new Error('Unexpected categories response.');
+        }
+
+        return categories.map(category => ({
+            ...category,
+            image: typeof category.image === 'string' ? category.image.trim() : ''
+        }));
     };
 
     return useQuery({

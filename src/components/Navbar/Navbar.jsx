@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -7,8 +8,18 @@ import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlineOutlined';
+import Drawer from '@mui/material/Drawer';
+import List from '@mui/material/List';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 export default function Navbar() {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const isMobile = useMediaQuery('(max-width:599.95px)');
+
     return (
         <AppBar
             position="sticky"
@@ -19,19 +30,29 @@ export default function Navbar() {
                 borderBottom: '1px solid #D9D2C5'
             }}
         >
-            <Toolbar sx={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+            <Toolbar sx={{ justifyContent: 'space-between', gap: { xs: 0.5, sm: 1 }, px: { xs: 1, sm: 3 } }}>
 
-                <Typography variant="h6" color="primary" fontWeight={700}>
-                    PhysioFit
+                <IconButton color="primary" aria-label="Open navigation" aria-expanded={menuOpen}
+                    aria-controls={menuOpen ? 'mobile-navigation' : undefined}
+                    onClick={() => setMenuOpen(true)} sx={{ display: { xs: 'inline-flex', sm: 'none' } }}>
+                    <MenuIcon />
+                </IconButton>
+
+                <Typography variant="h6" color="primary" fontWeight={700}
+                    sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, flexShrink: 0,
+                        fontSize: { xs: 18, sm: 20 } }}>
+                    <Box component="img" src="/ever-shop.svg" alt="" aria-hidden="true"
+                        sx={{ width: { xs: 24, sm: 28 }, height: { xs: 24, sm: 28 }, flexShrink: 0 }} />
+                    EverShop
                 </Typography>
 
-                <Box sx={{ display: 'flex', gap: 2 }}>
+                <Box sx={{ display: { xs: 'none', sm: 'flex' }, gap: { sm: 0, md: 2 } }}>
                    <Button component={Link} to="/"> Home </Button>
                    <Button component={Link} to="/shop"> Shop </Button>
-                    <Button>Categories</Button>
+                    <Button component={Link} to="/#categories">Categories</Button>
                 </Box>
 
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0, sm: 1 } }}>
                     <IconButton color="primary" aria-label="Shopping cart">
                         <ShoppingBagOutlinedIcon />
                     </IconButton>
@@ -40,12 +61,35 @@ export default function Navbar() {
                         <PersonOutlineIcon />
                     </IconButton>
 
-                    <Button    component={Link} to="/login" variant="outlined">
+                    <Button component={Link} to="/login" variant="outlined" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
                         Sign In
                     </Button>
                 </Box>
 
             </Toolbar>
+            <Drawer open={menuOpen && isMobile} onClose={() => setMenuOpen(false)}
+                sx={{ display: { xs: 'block', sm: 'none' } }}
+                slotProps={{ paper: { sx: { width: 280, maxWidth: '85vw' } } }}>
+                <Box id="mobile-navigation" component="nav" aria-label="Main navigation">
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: 2 }}>
+                        <Typography variant="h6" color="primary" fontWeight={700}>EverShop</Typography>
+                        <IconButton aria-label="Close navigation" onClick={() => setMenuOpen(false)}><CloseIcon /></IconButton>
+                    </Box>
+                    <List>
+                        {[
+                            { label: 'Home', to: '/' },
+                            { label: 'Shop', to: '/shop' },
+                            { label: 'Categories', to: '/#categories' },
+                            { label: 'Sign In', to: '/login' },
+                            { label: 'Create Account', to: '/register' }
+                        ].map(item => (
+                            <ListItemButton key={item.to} component={Link} to={item.to} onClick={() => setMenuOpen(false)}>
+                                <ListItemText primary={item.label} />
+                            </ListItemButton>
+                        ))}
+                    </List>
+                </Box>
+            </Drawer>
         </AppBar>
     );
 }

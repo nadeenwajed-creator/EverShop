@@ -1,9 +1,20 @@
-import { Outlet } from 'react-router';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router';
 import Box from '@mui/material/Box';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
 
 export default function MainLayout() {
+    const { pathname, hash, key } = useLocation();
+
+    useEffect(() => {
+        if (hash !== '#categories') return;
+        const frame = requestAnimationFrame(() => {
+            document.getElementById('categories')?.scrollIntoView({ block: 'start' });
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [pathname, hash, key]);
+
     return (
         <Box sx={{
             minHeight: '100vh',
@@ -12,7 +23,7 @@ export default function MainLayout() {
         }}>
             <Navbar />
 
-            <Box component="main" sx={{ flexGrow: 1 }}>
+            <Box component="main" sx={{ flexGrow: 1, minWidth: 0 }}>
                 <Outlet />
             </Box>
 

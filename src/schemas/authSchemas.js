@@ -24,7 +24,10 @@ export const registerSchema = yup.object({
 
     phoneNumber: yup.string()
         .trim()
-        .required('Phone number is required'),
+        .required('Phone number is required')
+        .matches(/^\+?[\d\s().-]+$/, 'Enter a valid phone number')
+        .test('phone-digits', 'Enter a phone number containing digits',
+            value => !value || /\d/.test(value)),
 
     password: yup.string()
         .required('Password is required')

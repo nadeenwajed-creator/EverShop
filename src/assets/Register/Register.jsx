@@ -94,45 +94,19 @@ export default function Register() {
                 return;
             }
 
-            let message = 'Registration failed. Please check your information.';
-
-            if (typeof responseData === 'string' &&
-                responseData.trim() &&
-                !responseData.trim().startsWith('<')) {
-
-                message = responseData;
-
-            } else if (Array.isArray(responseData?.errors)) {
-
-                message = responseData.errors
-                    .map(item =>
-                        typeof item === 'string'
-                            ? item
-                            : item.description || item.message
-                    )
-                    .filter(Boolean)
-                    .join(' ') || message;
-
-            } else if (
-                responseData?.errors &&
-                typeof responseData.errors === 'object'
-            ) {
-
-                message = Object.values(responseData.errors)
-                    .flat()
-                    .map(item =>
-                        typeof item === 'string'
-                            ? item
-                            : item.description || item.message
-                    )
-                    .filter(Boolean)
-                    .join(' ') || message;
-
-            } else if (typeof responseData?.message === 'string') {
-
-                message = responseData.message;
-
-            }
+            const backendErrors = responseData?.errors;
+            const messages = Array.isArray(backendErrors)
+                ? backendErrors
+                : backendErrors && typeof backendErrors === 'object'
+                    ? Object.values(backendErrors).flat()
+                    : [typeof responseData === 'string' ? responseData : responseData?.message];
+            const message = messages
+                .map(item => typeof item === 'string' ? item
+                    : typeof item?.description === 'string' ? item.description : item?.message)
+                .filter(item => typeof item === 'string' && item.trim()
+                    && !item.trim().startsWith('<'))
+                .map(item => item.trim())
+                .join(' ') || 'Registration failed. Please check your information.';
 
             if (
                 (status === 400 || status === 422) &&
@@ -190,9 +164,14 @@ export default function Register() {
 
                     <Typography sx={{
                         fontSize: { sm: '23px', md: '30px' },
-                        fontWeight: 700
+                        fontWeight: 700,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 1
                     }}>
-                        PhysioFit
+                        <Box component="img" src="/ever-shop.svg" alt="" aria-hidden="true"
+                            sx={{ width: { sm: 28, md: 36 }, height: { sm: 28, md: 36 }, flexShrink: 0 }} />
+                        EverShop
                     </Typography>
 
                     <Typography sx={{
@@ -202,7 +181,7 @@ export default function Register() {
                         letterSpacing: '2px',
                         fontWeight: 500
                     }}>
-                        MOVE. RECOVER. THRIVE.
+                        DISCOVER. SHOP. ENJOY.
                     </Typography>
 
                     <Typography sx={{
@@ -212,9 +191,9 @@ export default function Register() {
                         mt: 3,
                         mb: 2
                     }}>
-                        Your journey
+                        Your next
                         <br />
-                        starts here.
+                        favorite awaits.
                     </Typography>
 
                     <Typography sx={{
@@ -223,8 +202,7 @@ export default function Register() {
                         maxWidth: 280,
                         opacity: 0.9
                     }}>
-                        Discover a better way to move,
-                        recover and feel stronger.
+                        Discover new products and enjoy a simpler shopping experience.
                     </Typography>
 
                 </Box>
@@ -254,7 +232,7 @@ export default function Register() {
                         color: 'text.secondary',
                         mb: 0.5
                     }}>
-                        Join PhysioFit
+                        Join EverShop
                     </Typography>
 
                     <Typography variant="h4" sx={{
@@ -278,7 +256,7 @@ export default function Register() {
                     {success && (
                         <Alert severity="success" sx={{ mb: 2 }}>
                             Account created successfully.
-                            You can now sign in.
+                            Please confirm your email before signing in.
                         </Alert>
                     )}
 

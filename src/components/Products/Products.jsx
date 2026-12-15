@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -17,7 +18,26 @@ export default function Products({
     const { data, isPending, isError } =
         useProducts(categoryId, filters);
 
-    if (isPending) {
+    const totalPages = data ? Math.max(1, Math.ceil(data.totalCount / data.limit)) : 1;
+    const requestedPage = filters.page || 1;
+    const previousPage = useRef(requestedPage);
+
+    useEffect(() => {
+        if (data && requestedPage > totalPages && onPageChange) {
+            onPageChange(totalPages, { replace: true, scroll: true });
+        }
+    }, [data, requestedPage, totalPages, onPageChange]);
+
+    useEffect(() => {
+        // Scroll again after loading, when the product grid has its full height.
+        if (data && !isPending && requestedPage <= totalPages
+            && previousPage.current !== requestedPage) {
+            document.getElementById('shop-products')?.scrollIntoView({ block: 'start' });
+            previousPage.current = requestedPage;
+        }
+    }, [data, isPending, requestedPage, totalPages]);
+
+    if (isPending || (!isError && data && requestedPage > totalPages && onPageChange)) {
         return (
             <Box sx={{
                 display: 'flex',
@@ -49,12 +69,9 @@ export default function Products({
 
     const totalCount = data.totalCount;
     const page = data.page;
-    const limit = data.limit;
-
-    const totalPages = Math.ceil(totalCount / limit);
 
     return (
-        <Box sx={{ py: 3 }}>
+        <Box sx={{ py: 3, minWidth: 0 }}>
 
             <Typography
                 variant="h5"
@@ -82,13 +99,16 @@ export default function Products({
 
                 <Box sx={{
                     display: 'grid',
-                    gap: 2,
+                    gap: { xs: 1, sm: 2 },
                     gridTemplateColumns: {
                         xs: 'repeat(2, minmax(0, 1fr))',
-                        sm: 'repeat(2, minmax(0, 1fr))',
+                        sm: 'repeat(3, minmax(0, 1fr))',
                         md: onPageChange
                             ? 'repeat(3, minmax(0, 1fr))'
                             : 'repeat(4, minmax(0, 1fr))'
+                    },
+                    '@media (max-width: 279.95px)': {
+                        gridTemplateColumns: 'minmax(0, 1fr)'
                     }
                 }}>
 
@@ -115,7 +135,7 @@ export default function Products({
                         count={totalPages}
                         page={page}
                         onChange={(event, value) =>
-                            onPageChange(value)
+                            onPageChange(value, { scroll: true })
                         }
                         color="primary"
                         shape="rounded"

@@ -51,9 +51,9 @@ export default function Login() {
                 }
             );
 
-            const token = response.data.accessToken;
+            const token = response.data?.accessToken;
 
-            if (!token) {
+            if (typeof token !== 'string' || !token.trim()) {
                 setServerError('Login response did not contain a token.');
                 return;
             }
@@ -62,23 +62,36 @@ export default function Login() {
 
             navigate('/');
 
-    } catch (error) {
+        } catch (error) {
+            const status = error.response?.status;
+            const responseData = error.response?.data;
+            const backendErrors = responseData?.errors;
+            const messages = Array.isArray(backendErrors)
+                ? backendErrors
+                : backendErrors && typeof backendErrors === 'object'
+                    ? Object.values(backendErrors).flat()
+                    : [typeof responseData === 'string' ? responseData : responseData?.message];
+            const message = messages
+                .map(item => typeof item === 'string' ? item
+                    : typeof item?.description === 'string' ? item.description : item?.message)
+                .filter(item => typeof item === 'string' && item.trim()
+                    && !item.trim().startsWith('<'))
+                .map(item => item.trim())
+                .join(' ');
 
-    const status = error.response?.status;
-    const message = error.response?.data?.message;
-
-    if (!error.response) {
-        setServerError('Unable to connect to the server.');
-    } else if (status >= 500) {
-        setServerError('Server error. Please try again later.');
-    } else if (message && /confirm.*email/i.test(message)) {
-        setServerError('Please confirm your email before signing in.');
-    } else if (status === 429) {
-        setServerError('Too many attempts. Please try again later.');
-    } else {
-        setServerError(message || 'Sign in failed. Please try again.');
-    }
-}
+            if (!error.response) {
+                setServerError('Unable to connect to the server.');
+            } else if (status >= 500) {
+                setServerError('Server error. Please try again later.');
+            } else if (/confirm.*email|email.*confirm/i.test(message)) {
+                setServerError('Please confirm your email before signing in.');
+            } else if (status === 429) {
+                setServerError('Too many attempts. Please try again later.');
+            } else {
+                setServerError(message || 'Sign in failed. Please try again.');
+            }
+        }
+    };
 
     return (
         <Box sx={{
@@ -262,9 +275,14 @@ export default function Login() {
 
                     <Typography sx={{
                         fontSize: { sm: '23px', md: '30px' },
-                        fontWeight: 700
+                        fontWeight: 700,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 1
                     }}>
-                        PhysioFit
+                        <Box component="img" src="/ever-shop.svg" alt="" aria-hidden="true"
+                            sx={{ width: { sm: 28, md: 36 }, height: { sm: 28, md: 36 }, flexShrink: 0 }} />
+                        EverShop
                     </Typography>
 
                     <Typography sx={{
@@ -274,7 +292,7 @@ export default function Login() {
                         letterSpacing: '2px',
                         fontWeight: 500
                     }}>
-                        MOVE. RECOVER. THRIVE.
+                        DISCOVER. SHOP. ENJOY.
                     </Typography>
 
                     <Typography sx={{
@@ -284,9 +302,9 @@ export default function Login() {
                         mt: 3,
                         mb: 2
                     }}>
-                        Restore gently.
+                        Shop smarter.
                         <br />
-                        Move confidently.
+                        Live better.
                     </Typography>
 
                     <Typography sx={{
@@ -295,7 +313,7 @@ export default function Login() {
                         maxWidth: 280,
                         opacity: 0.9
                     }}>
-                        Your everyday wellness journey starts here.
+                        Your everyday essentials, all in one place.
                     </Typography>
 
                 </Box>
@@ -304,5 +322,4 @@ export default function Login() {
 
         </Box>
     );
-}
 }

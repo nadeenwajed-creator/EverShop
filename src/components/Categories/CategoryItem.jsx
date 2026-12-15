@@ -14,6 +14,7 @@ export default function CategoryItem({ category }) {
             sx={{
                 borderRadius: '16px',
                 height: '100%',
+                minWidth: 0,
                 borderColor: '#D9D2C5'
             }}
         >
@@ -25,31 +26,36 @@ export default function CategoryItem({ category }) {
             >
 
                 <Box sx={{
-                    height: { xs: 90, sm: 110, md: 120 },
-                    bgcolor: 'background.default',
-                    p: 2
+                    height: { xs: 70, sm: 80, md: 90 },
+                    bgcolor: 'background.paper',
+                    p: { xs: 1.25, sm: 1.5 }
                 }}>
 
-                    {category.image && (
                         <CardMedia
                             component="img"
-                            image={category.image}
-                            alt={category.name}
+                            image={category.image || '/image-placeholder.svg'}
+                            alt={category.image ? category.name : 'No image available'}
+                            onError={(event) => {
+                                if (event.currentTarget.getAttribute('src') !== '/image-placeholder.svg') {
+                                    event.currentTarget.src = '/image-placeholder.svg';
+                                }
+                            }}
                             sx={{
                                 width: '100%',
                                 height: '100%',
                                 objectFit: 'contain'
                             }}
                         />
-                    )}
 
                 </Box>
 
-                <CardContent sx={{ textAlign: 'center' }}>
+                <CardContent sx={{ textAlign: 'center', p: { xs: 1, sm: 1.5 },
+                    '&:last-child': { pb: { xs: 1, sm: 1.5 } } }}>
 
                     <Typography
                         variant="subtitle1"
                         fontWeight={600}
+                        sx={{ overflowWrap: 'anywhere', fontSize: { xs: 13, sm: 14 }, lineHeight: 1.4 }}
                     >
                         {category.name}
                     </Typography>
