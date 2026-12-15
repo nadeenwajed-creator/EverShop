@@ -1,8 +1,17 @@
 import { RouterProvider } from 'react-router/dom';
 import router from './router';
 
+import {
+    QueryClient,
+    QueryClientProvider
+} from '@tanstack/react-query';
+
+const queryClient = new QueryClient();
+
 export default function App() {
     return (
-        <RouterProvider router={router} />
+        <QueryClientProvider client={queryClient}>
+            <RouterProvider router={router} />
+        </QueryClientProvider>
     );
 }

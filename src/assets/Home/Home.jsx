@@ -1,9 +1,13 @@
-import Typography from '@mui/material/Typography';
+import Container from '@mui/material/Container';
+import Categories from '../../components/Categories/Categories';
 
 export default function Home() {
+
     return (
-        <Typography variant="h3" sx={{ p: 4 }}>
-            Welcome to PhysioFit
-        </Typography>
+        <Container maxWidth="lg">
+
+            <Categories />
+
+        </Container>
     );
 }
