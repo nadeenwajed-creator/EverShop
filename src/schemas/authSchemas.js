@@ -1,0 +1,40 @@
+import * as yup from 'yup';
+
+export const loginSchema = yup.object({
+    email: yup.string()
+        .email('Invalid email address')
+        .required('Email is required'),
+
+    password: yup.string()
+        .required('Password is required'),
+});
+
+export const registerSchema = yup.object({
+    fullName: yup.string()
+        .trim()
+        .required('Full name is required'),
+
+    userName: yup.string()
+        .trim()
+        .required('Username is required'),
+
+    email: yup.string()
+        .email('Invalid email address')
+        .required('Email is required'),
+
+    phoneNumber: yup.string()
+        .trim()
+        .required('Phone number is required'),
+
+    password: yup.string()
+        .required('Password is required')
+        .min(8, 'Password must be at least 8 characters')
+        .matches(
+            /[A-Z]/,
+            'Password must contain at least one capital letter'
+        ),
+
+    confirmPassword: yup.string()
+        .oneOf([yup.ref('password')], 'Passwords must match')
+        .required('Confirm your password'),
+});
