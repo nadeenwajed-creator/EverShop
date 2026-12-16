@@ -1,13 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
+import axiosInstance from '../api/axiosInstance';
 
 export const useHome = () => {
 
     const getHome = async () => {
-        const response = await axios.get(
-            'https://knowledgeshop.runasp.net/api/Home',
+        const response = await axiosInstance.get(
+            '/Home',
             {
-                headers: { 'Accept-Language': 'en' },
                 params: { limit: 4, sectionLimit: 4 }
             }
         );

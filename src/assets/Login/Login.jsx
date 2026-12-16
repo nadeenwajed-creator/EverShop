@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import axios from 'axios';
+import axiosInstance from '../../api/axiosInstance';
 
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -43,15 +43,7 @@ export default function Login() {
         setServerError('');
 
         try {
-            const response = await axios.post(
-                'https://knowledgeshop.runasp.net/api/auth/Account/Login',
-                data,
-                {
-                    headers: {
-                        'Accept-Language': 'en'
-                    }
-                }
-            );
+            const response = await axiosInstance.post('/auth/Account/Login', data);
 
             const token = response.data?.accessToken;
 

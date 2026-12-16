@@ -1,16 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
+import axiosInstance from '../api/axiosInstance';
 
 export const useCategories = () => {
 
     const getCategories = async () => {
 
-        const response = await axios.get(
-            'https://knowledgeshop.runasp.net/api/Categories',
+        const response = await axiosInstance.get(
+            '/Categories',
             {
-                headers: {
-                    'Accept-Language': 'en'
-                },
                 params: {
                     page: 1,
                     limit: 100

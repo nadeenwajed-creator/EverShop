@@ -1,18 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
+import axiosInstance from '../api/axiosInstance';
 
 export const useProduct = (id) => {
 
     const getProduct = async () => {
 
-        const response = await axios.get(
-            `https://knowledgeshop.runasp.net/api/Products/${id}`,
-            {
-                headers: {
-                    'Accept-Language': 'en'
-                }
-            }
-        );
+        const response = await axiosInstance.get(`/Products/${id}`);
 
         const product = response.data?.response;
         const isPrice = value => (typeof value === 'number'

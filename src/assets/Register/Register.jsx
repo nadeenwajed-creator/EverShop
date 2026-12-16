@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import axios from 'axios';
+import axiosInstance from '../../api/axiosInstance';
 
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -66,15 +66,7 @@ export default function Register() {
 
         try {
 
-            await axios.post(
-                'https://knowledgeshop.runasp.net/api/auth/Account/Register',
-                requestData,
-                {
-                    headers: {
-                        'Accept-Language': 'en'
-                    }
-                }
-            );
+            await axiosInstance.post('/auth/Account/Register', requestData);
 
             setSuccess(true);
             reset();

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-function getValidToken(value) {
+export function getValidToken(value) {
     if (typeof value !== 'string') return null;
 
     const token = value.trim();
@@ -9,7 +9,6 @@ function getValidToken(value) {
         return null;
     }
 
-    // Check JWT structure and dates when present; opaque tokens remain supported.
     const parts = token.split('.');
     if (parts.length === 3) {
         try {
@@ -30,7 +29,6 @@ function getValidToken(value) {
         }
     }
 
-    // These client-side checks cannot verify a token's signature or server permissions.
     return token;
 }
 
@@ -41,7 +39,6 @@ function readStoredToken() {
         if (storedToken !== null && !token) window.localStorage.removeItem('token');
         return token;
     } catch {
-        // Missing browser storage, blocked access, or invalid data means signed out.
         return null;
     }
 }
@@ -50,7 +47,6 @@ const initialToken = readStoredToken();
 
 export const useAuthStore = create((set) => ({
     token: initialToken,
-    // This flag controls session UI only. The backend must authorize protected requests.
     isAuthenticated: Boolean(initialToken),
 
     login: (accessToken) => {
@@ -60,7 +56,7 @@ export const useAuthStore = create((set) => ({
         try {
             window.localStorage.setItem('token', token);
         } catch {
-            // Login can still work in memory, but will not survive a refresh.
+            void 0;
         }
 
         set({ token, isAuthenticated: true });
@@ -71,7 +67,7 @@ export const useAuthStore = create((set) => ({
         try {
             window.localStorage.removeItem('token');
         } catch {
-            // Always clear the current tab's state, even if storage is unavailable.
+            void 0;
         }
 
         set({ token: null, isAuthenticated: false });
