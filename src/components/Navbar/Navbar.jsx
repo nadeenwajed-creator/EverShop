@@ -15,10 +15,18 @@ import ListItemText from '@mui/material/ListItemText';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { useAuthStore } from '../../stores/useAuthStore';
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const isMobile = useMediaQuery('(max-width:599.95px)');
+    const isAuthenticated = useAuthStore(state => state.isAuthenticated);
+    const logout = useAuthStore(state => state.logout);
+
+    const handleLogout = () => {
+        logout();
+        setMenuOpen(false);
+    };
 
     return (
         <AppBar
@@ -61,9 +69,15 @@ export default function Navbar() {
                         <PersonOutlineIcon />
                     </IconButton>
 
-                    <Button component={Link} to="/login" variant="outlined" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
-                        Sign In
-                    </Button>
+                    {isAuthenticated ? (
+                        <Button onClick={handleLogout} variant="outlined" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
+                            Logout
+                        </Button>
+                    ) : (
+                        <Button component={Link} to="/login" variant="outlined" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
+                            Sign In
+                        </Button>
+                    )}
                 </Box>
 
             </Toolbar>
@@ -80,13 +94,20 @@ export default function Navbar() {
                             { label: 'Home', to: '/' },
                             { label: 'Shop', to: '/shop' },
                             { label: 'Categories', to: '/#categories' },
-                            { label: 'Sign In', to: '/login' },
-                            { label: 'Create Account', to: '/register' }
+                            ...(!isAuthenticated ? [
+                                { label: 'Sign In', to: '/login' },
+                                { label: 'Create Account', to: '/register' }
+                            ] : [])
                         ].map(item => (
                             <ListItemButton key={item.to} component={Link} to={item.to} onClick={() => setMenuOpen(false)}>
                                 <ListItemText primary={item.label} />
                             </ListItemButton>
                         ))}
+                        {isAuthenticated && (
+                            <ListItemButton component="button" onClick={handleLogout} sx={{ width: '100%' }}>
+                                <ListItemText primary="Logout" />
+                            </ListItemButton>
+                        )}
                     </List>
                 </Box>
             </Drawer>

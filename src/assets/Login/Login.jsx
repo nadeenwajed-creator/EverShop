@@ -12,10 +12,12 @@ import Alert from '@mui/material/Alert';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { loginSchema } from '../../schemas/authSchemas';
+import { useAuthStore } from '../../stores/useAuthStore';
 
 export default function Login() {
 
     const navigate = useNavigate();
+    const login = useAuthStore(state => state.login);
 
     const [serverError, setServerError] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -58,7 +60,10 @@ export default function Login() {
                 return;
             }
 
-            localStorage.setItem('token', token);
+            if (!login(token)) {
+                setServerError('Login returned an invalid or expired token. Please sign in again.');
+                return;
+            }
 
             navigate('/');
 
