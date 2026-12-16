@@ -4,6 +4,10 @@ import AuthLayout from './Layouts/AuthLayout';
 import Home from './assets/Home/Home';
 import Login from './assets/Login/Login';
 import Register from './assets/Register/Register';
+import PasswordRecovery from './assets/PasswordRecovery/PasswordRecovery';
+import ForgotPassword from './assets/PasswordRecovery/ForgotPassword';
+import RecoveryCode from './assets/PasswordRecovery/RecoveryCode';
+import ResetPassword from './assets/PasswordRecovery/ResetPassword';
 import Shop from './pages/Shop';
 import ProductDetails from './pages/ProductDetails';
 
@@ -36,6 +40,15 @@ const router = createBrowserRouter([
             {
                 path: '/register',
                 element: <Register />
+            },
+            {
+                path: '/forgot-password',
+                element: <PasswordRecovery />,
+                children: [
+                    { index: true, element: <ForgotPassword /> },
+                    { path: 'code', element: <RecoveryCode /> },
+                    { path: 'reset', element: <ResetPassword /> }
+                ]
             }
         ]
     }

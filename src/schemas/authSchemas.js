@@ -41,3 +41,24 @@ export const registerSchema = yup.object({
         .oneOf([yup.ref('password')], 'Passwords must match')
         .required('Confirm your password'),
 });
+
+export const forgotPasswordSchema = yup.object({
+    email: yup.string()
+        .trim()
+        .email('Invalid email address')
+        .required('Email is required'),
+});
+
+export const recoveryCodeSchema = yup.object({
+    code: yup.string()
+        .trim()
+        .required('Recovery code is required')
+        .matches(/^[0-9]+$/, 'Enter the code using digits only'),
+});
+
+export const resetPasswordSchema = yup.object({
+    newPassword: registerSchema.fields.password,
+    confirmPassword: yup.string()
+        .oneOf([yup.ref('newPassword')], 'Passwords must match')
+        .required('Confirm your password'),
+});

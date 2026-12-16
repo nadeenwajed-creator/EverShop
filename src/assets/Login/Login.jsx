@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import axiosInstance from '../../api/axiosInstance';
@@ -17,6 +17,7 @@ import { useAuthStore } from '../../stores/useAuthStore';
 export default function Login() {
 
     const navigate = useNavigate();
+    const location = useLocation();
     const login = useAuthStore(state => state.login);
 
     const [serverError, setServerError] = useState('');
@@ -153,6 +154,12 @@ export default function Login() {
                         Good to see you again.
                     </Typography>
 
+                    {location.state?.passwordReset === true && (
+                        <Alert severity="success" sx={{ mb: 2 }}>
+                            Your password has been reset. Sign in with your new password.
+                        </Alert>
+                    )}
+
                     {serverError && (
                         <Alert severity="error" sx={{ mb: 2 }}>
                             {serverError}
@@ -212,7 +219,8 @@ export default function Login() {
                         />
 
                         <Button
-                            disabled
+                            component={Link}
+                            to="/forgot-password"
                             size="small"
                             sx={{
                                 alignSelf: 'flex-end',
