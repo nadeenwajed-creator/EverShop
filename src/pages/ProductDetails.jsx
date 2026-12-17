@@ -10,9 +10,13 @@ import Chip from '@mui/material/Chip';
 import Alert from '@mui/material/Alert';
 import CircularProgress from '@mui/material/CircularProgress';
 import Divider from '@mui/material/Divider';
+import TextField from '@mui/material/TextField';
+import FormHelperText from '@mui/material/FormHelperText';
 
 import { useProduct } from '../hooks/useProduct';
 import { useAddToCart } from '../hooks/useCartMutations';
+import { useAddReview } from '../hooks/useAddReview';
+import { useAuthStore } from '../stores/useAuthStore';
 
 export default function ProductDetails() {
 
@@ -45,6 +49,8 @@ export default function ProductDetails() {
 }
 
 function ProductContent({ product, productId }) {
+
+    const sessionId = useAuthStore(state => state.sessionId);
 
     const { addToCart, isCartPending, isPending: isAdding } = useAddToCart();
 
@@ -107,8 +113,8 @@ function ProductContent({ product, productId }) {
                                 src={selectedImage}
                                 alt={product.name}
                                 onError={(event) => {
-                                    if (event.currentTarget.getAttribute('src') !== '/image-placeholder.svg') {
-                                        event.currentTarget.src = '/image-placeholder.svg';
+                                    if (event.currentTarget.getAttribute('src') !== '/ever-shop.svg') {
+                                        event.currentTarget.src = '/ever-shop.svg';
                                     }
                                 }}
                                 sx={{
@@ -158,8 +164,8 @@ function ProductContent({ product, productId }) {
                                     src={image}
                                     alt={`${product.name} ${index + 1}`}
                                     onError={(event) => {
-                                        if (event.currentTarget.getAttribute('src') !== '/image-placeholder.svg') {
-                                            event.currentTarget.src = '/image-placeholder.svg';
+                                        if (event.currentTarget.getAttribute('src') !== '/ever-shop.svg') {
+                                            event.currentTarget.src = '/ever-shop.svg';
                                         }
                                     }}
                                     sx={{
@@ -380,8 +386,64 @@ function ProductContent({ product, productId }) {
 
                 )}
 
+                <Divider sx={{ my: 3 }} />
+                <ReviewForm key={sessionId} productId={productId} />
+
             </Box>
 
         </Container>
+    );
+}
+
+function ReviewForm({ productId }) {
+    const isAuthenticated = useAuthStore(state => state.isAuthenticated);
+    const review = useAddReview(productId);
+    const [rating, setRating] = useState(0);
+    const [comment, setComment] = useState('');
+    const [errors, setErrors] = useState({});
+
+    const onSubmit = async event => {
+        event.preventDefault();
+        if (review.isPending) return;
+        review.reset();
+        const errors = {};
+        if (!Number.isInteger(rating) || rating < 1 || rating > 5) errors.rating = 'Choose a rating from 1 to 5.';
+        if (!comment.trim()) errors.comment = 'Enter a comment.';
+        setErrors(errors);
+        if (Object.keys(errors).length) return;
+        try {
+            await review.mutateAsync({ Rating: rating, Comment: comment.trim() });
+            setRating(0);
+            setComment('');
+            review.reset();
+        } catch {
+            return;
+        }
+    };
+
+    if (!isAuthenticated) return <Alert severity="info" action={
+        <Button component={Link} to="/login" color="inherit" size="small">Sign In</Button>
+    }>Sign in to add a review.</Alert>;
+
+    return (
+        <Box component="form" noValidate onSubmit={onSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2, maxWidth: 640 }}>
+            <Typography variant="h6">Add a Review</Typography>
+            <Typography variant="body2" color="text.secondary">
+                Reviews are available to eligible customers. The store checks purchase and order approval requirements.
+            </Typography>
+            {review.errorMessage && <Alert severity="error" sx={{ overflowWrap: 'anywhere' }}>{review.errorMessage}</Alert>}
+            <Box>
+                <Typography id="review-rating-label" sx={{ mb: 0.5 }}>Your Rating</Typography>
+                <Rating name="review-rating" aria-labelledby="review-rating-label" value={rating} precision={1} max={5}
+                    disabled={review.isPending} onChange={(_event, value) => setRating(value)} />
+                {errors.rating && <FormHelperText error>{errors.rating}</FormHelperText>}
+            </Box>
+            <TextField label="Comment" value={comment} onChange={event => setComment(event.target.value)}
+                fullWidth multiline minRows={3} disabled={review.isPending}
+                error={!!errors.comment} helperText={errors.comment} />
+            <Button type="submit" variant="contained" disableElevation disabled={review.isPending} sx={{ alignSelf: 'flex-start' }}>
+                {review.isPending ? 'Submitting...' : 'Submit Review'}
+            </Button>
+        </Box>
     );
 }

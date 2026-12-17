@@ -33,11 +33,11 @@ export default function CategoryItem({ category }) {
 
                         <CardMedia
                             component="img"
-                            image={category.image || '/image-placeholder.svg'}
+                            image={category.image || '/ever-shop.svg'}
                             alt={category.image ? category.name : 'No image available'}
                             onError={(event) => {
-                                if (event.currentTarget.getAttribute('src') !== '/image-placeholder.svg') {
-                                    event.currentTarget.src = '/image-placeholder.svg';
+                                if (event.currentTarget.getAttribute('src') !== '/ever-shop.svg') {
+                                    event.currentTarget.src = '/ever-shop.svg';
                                 }
                             }}
                             sx={{

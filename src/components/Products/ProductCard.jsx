@@ -50,8 +50,8 @@ export default function ProductCard({ product }) {
                         image={product.image}
                         alt={product.name}
                         onError={(event) => {
-                            if (event.currentTarget.getAttribute('src') !== '/image-placeholder.svg') {
-                                event.currentTarget.src = '/image-placeholder.svg';
+                            if (event.currentTarget.getAttribute('src') !== '/ever-shop.svg') {
+                                event.currentTarget.src = '/ever-shop.svg';
                             }
                         }}
                         sx={{
