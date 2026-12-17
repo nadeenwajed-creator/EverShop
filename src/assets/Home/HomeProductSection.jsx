@@ -14,8 +14,8 @@ export default function HomeProductSection({ title, products, categoryId, catego
                     {categoryImage && (
                         <Box component="img" src={categoryImage} alt="" loading="lazy"
                             onError={(event) => {
-                                if (event.currentTarget.getAttribute('src') !== '/image-placeholder.svg') {
-                                    event.currentTarget.src = '/image-placeholder.svg';
+                                if (event.currentTarget.getAttribute('src') !== '/ever-shop.svg') {
+                                    event.currentTarget.src = '/ever-shop.svg';
                                 }
                             }}
                             sx={{ width: 40, height: 40, borderRadius: '8px', objectFit: 'contain',

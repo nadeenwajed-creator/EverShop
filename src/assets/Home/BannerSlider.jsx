@@ -36,12 +36,12 @@ export default function BannerSlider({ banners }) {
                 overflow: 'hidden'
             }}>
                 <Box component="img" key={banner.id}
-                    src={banner.image || '/image-placeholder.svg'}
+                    src={banner.image || '/ever-shop.svg'}
                     alt={[banner.title, banner.subtitle].filter(Boolean).join('. ') || 'Featured collection'}
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     onError={(event) => {
-                        if (event.currentTarget.getAttribute('src') !== '/image-placeholder.svg') {
-                            event.currentTarget.src = '/image-placeholder.svg';
+                        if (event.currentTarget.getAttribute('src') !== '/ever-shop.svg') {
+                            event.currentTarget.src = '/ever-shop.svg';
                         }
                     }}
                     sx={{
