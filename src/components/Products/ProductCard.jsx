@@ -7,8 +7,16 @@ import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Box from '@mui/material/Box';
 import { Link } from 'react-router';
+import { useAddToCart } from '../../hooks/useCartMutations';
 
 export default function ProductCard({ product }) {
+
+    const { addToCart, isCartPending, isPending: isAdding } = useAddToCart();
+    const stockValue = product.quantity;
+    const stock = (typeof stockValue === 'number'
+        || (typeof stockValue === 'string' && stockValue.trim() !== ''))
+        && Number.isFinite(Number(stockValue)) ? Number(stockValue) : undefined;
+    const outOfStock = stock !== undefined && stock <= 0;
 
     const hasDiscount =
         product.discount > 0 && product.finalPrice != null;
@@ -170,11 +178,12 @@ export default function ProductCard({ product }) {
                 <Button
                     variant="contained"
                     fullWidth
-                    disabled
+                    disabled={outOfStock || isCartPending}
+                    onClick={() => addToCart(product.id, 1, stock)}
                     disableElevation
                     sx={{ mt: 1, minWidth: 0, px: { xs: 0.5, sm: 2 }, fontSize: { xs: 12, sm: 14 } }}
                 >
-                    Add to Cart
+                    {outOfStock ? 'Out of Stock' : isAdding ? 'Adding...' : 'Add to Cart'}
                 </Button>
 
             </CardContent>

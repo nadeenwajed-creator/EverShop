@@ -1,0 +1,38 @@
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Divider from '@mui/material/Divider';
+import Button from '@mui/material/Button';
+
+export default function CartSummary({ totals }) {
+    return (
+        <Box sx={{ bgcolor: 'background.paper', border: '1px solid #D9D2C5', borderRadius: '16px', p: { xs: 2, md: 3 }, minWidth: 0 }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>Order Summary</Typography>
+            {totals ? (
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                    {[
+                        ['Subtotal', totals.subTotal],
+                        ['Discount', totals.totalDiscount]
+                    ].map(([label, amount]) => (
+                        <Box key={label} sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
+                            <Typography>{label}</Typography>
+                            <Typography>{'\u20aa'}{amount.toFixed(2)}</Typography>
+                        </Box>
+                    ))}
+                    <Divider />
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
+                        <Typography fontWeight={700}>Total</Typography>
+                        <Typography color="primary" fontWeight={700}>{'\u20aa'}{totals.cartTotal.toFixed(2)}</Typography>
+                    </Box>
+                </Box>
+            ) : (
+                <Typography variant="body2" color="text.secondary">Cart totals are currently unavailable.</Typography>
+            )}
+            <Button variant="contained" disabled fullWidth disableElevation sx={{ mt: 3, py: 1.2 }}>
+                Proceed to Checkout
+            </Button>
+            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+                Checkout is not available yet.
+            </Typography>
+        </Box>
+    );
+}

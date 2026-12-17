@@ -48,6 +48,7 @@ const initialToken = readStoredToken();
 export const useAuthStore = create((set) => ({
     token: initialToken,
     isAuthenticated: Boolean(initialToken),
+    sessionId: 0,
 
     login: (accessToken) => {
         const token = getValidToken(accessToken);
@@ -59,7 +60,7 @@ export const useAuthStore = create((set) => ({
             void 0;
         }
 
-        set({ token, isAuthenticated: true });
+        set(state => ({ token, isAuthenticated: true, sessionId: state.sessionId + 1 }));
         return true;
     },
 
@@ -70,6 +71,6 @@ export const useAuthStore = create((set) => ({
             void 0;
         }
 
-        set({ token: null, isAuthenticated: false });
+        set(state => ({ token: null, isAuthenticated: false, sessionId: state.sessionId + 1 }));
     }
 }));

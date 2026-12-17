@@ -10,6 +10,7 @@ import RecoveryCode from './assets/PasswordRecovery/RecoveryCode';
 import ResetPassword from './assets/PasswordRecovery/ResetPassword';
 import Shop from './pages/Shop';
 import ProductDetails from './pages/ProductDetails';
+import Cart from './pages/Cart';
 
 const router = createBrowserRouter([
     {
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
             {
                 path: 'products/:id',
                 element: <ProductDetails />
+            },
+            {
+                path: 'cart',
+                element: <Cart />
             }
         ]
     },

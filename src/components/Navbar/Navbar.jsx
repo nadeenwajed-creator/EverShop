@@ -6,6 +6,7 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
+import Badge from '@mui/material/Badge';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlineOutlined';
 import Drawer from '@mui/material/Drawer';
@@ -16,12 +17,16 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useAuthStore } from '../../stores/useAuthStore';
+import { useCart } from '../../hooks/useCart';
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const isMobile = useMediaQuery('(max-width:599.95px)');
     const isAuthenticated = useAuthStore(state => state.isAuthenticated);
     const logout = useAuthStore(state => state.logout);
+    const { data: cart, isError: cartError } = useCart();
+    const cartQuantity = isAuthenticated && !cartError
+        ? cart?.items.reduce((sum, item) => sum + item.count, 0) ?? 0 : 0;
 
     const handleLogout = () => {
         logout();
@@ -61,8 +66,11 @@ export default function Navbar() {
                 </Box>
 
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0, sm: 1 } }}>
-                    <IconButton color="primary" aria-label="Shopping cart">
-                        <ShoppingBagOutlinedIcon />
+                    <IconButton component={Link} to="/cart" color="primary"
+                        aria-label={`Shopping cart, ${cartQuantity} items`}>
+                        <Badge badgeContent={cartQuantity} color="primary">
+                            <ShoppingBagOutlinedIcon />
+                        </Badge>
                     </IconButton>
 
                     <IconButton color="primary" aria-label="My account">
@@ -94,6 +102,7 @@ export default function Navbar() {
                             { label: 'Home', to: '/' },
                             { label: 'Shop', to: '/shop' },
                             { label: 'Categories', to: '/#categories' },
+                            { label: 'Shopping Cart', to: '/cart' },
                             ...(!isAuthenticated ? [
                                 { label: 'Sign In', to: '/login' },
                                 { label: 'Create Account', to: '/register' }

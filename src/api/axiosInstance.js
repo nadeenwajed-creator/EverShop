@@ -30,6 +30,9 @@ axiosInstance.interceptors.request.use(config => {
     }
 
     const session = useAuthStore.getState();
+    if (config.authSessionId !== undefined && config.authSessionId !== session.sessionId) {
+        throw new axios.CanceledError('The authentication session changed.', config);
+    }
     const token = getValidToken(session.token);
     if (!token) {
         if (session.token || session.isAuthenticated) session.logout();

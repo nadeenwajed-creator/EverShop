@@ -12,6 +12,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Divider from '@mui/material/Divider';
 
 import { useProduct } from '../hooks/useProduct';
+import { useAddToCart } from '../hooks/useCartMutations';
 
 export default function ProductDetails() {
 
@@ -39,11 +40,13 @@ export default function ProductDetails() {
     }
 
     return (
-        <ProductContent key={id} product={product} />
+        <ProductContent key={id} product={product} productId={id} />
     );
 }
 
-function ProductContent({ product }) {
+function ProductContent({ product, productId }) {
+
+    const { addToCart, isCartPending, isPending: isAdding } = useAddToCart();
 
     const [selectedImage, setSelectedImage] =
         useState(product.image || product.subImages[0] || '');
@@ -311,10 +314,11 @@ function ProductContent({ product }) {
                     <Button
                         variant="contained"
                         fullWidth
-                        disabled
+                        disabled={!inStock || isCartPending}
+                        onClick={() => addToCart(productId, quantity, product.quantity)}
                         disableElevation
                     >
-                        {inStock ? 'Add to Cart' : 'Out of Stock'}
+                        {inStock ? isAdding ? 'Adding...' : 'Add to Cart' : 'Out of Stock'}
                     </Button>
 
                 </Box>
