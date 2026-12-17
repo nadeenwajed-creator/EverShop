@@ -7,6 +7,8 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import Badge from '@mui/material/Badge';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlineOutlined';
 import Drawer from '@mui/material/Drawer';
@@ -21,6 +23,7 @@ import { useCart } from '../../hooks/useCart';
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [accountAnchor, setAccountAnchor] = useState(null);
     const isMobile = useMediaQuery('(max-width:599.95px)');
     const isAuthenticated = useAuthStore(state => state.isAuthenticated);
     const logout = useAuthStore(state => state.logout);
@@ -31,6 +34,7 @@ export default function Navbar() {
     const handleLogout = () => {
         logout();
         setMenuOpen(false);
+        setAccountAnchor(null);
     };
 
     return (
@@ -73,15 +77,13 @@ export default function Navbar() {
                         </Badge>
                     </IconButton>
 
-                    <IconButton color="primary" aria-label="My account">
+                    <IconButton color="primary" aria-label="My account" aria-haspopup="menu"
+                        aria-controls={accountAnchor ? 'account-menu' : undefined} aria-expanded={Boolean(accountAnchor)}
+                        onClick={event => setAccountAnchor(event.currentTarget)}>
                         <PersonOutlineIcon />
                     </IconButton>
 
-                    {isAuthenticated ? (
-                        <Button onClick={handleLogout} variant="outlined" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
-                            Logout
-                        </Button>
-                    ) : (
+                    {!isAuthenticated && (
                         <Button component={Link} to="/login" variant="outlined" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
                             Sign In
                         </Button>
@@ -89,6 +91,16 @@ export default function Navbar() {
                 </Box>
 
             </Toolbar>
+            <Menu id="account-menu" anchorEl={accountAnchor} open={Boolean(accountAnchor)} onClose={() => setAccountAnchor(null)}>
+                {isAuthenticated ? [
+                    <MenuItem key="account" component={Link} to="/profile" onClick={() => setAccountAnchor(null)}>My Account</MenuItem>,
+                    <MenuItem key="orders" component={Link} to="/profile?section=orders" onClick={() => setAccountAnchor(null)}>My Orders</MenuItem>,
+                    <MenuItem key="logout" onClick={handleLogout}>Logout</MenuItem>
+                ] : [
+                    <MenuItem key="login" component={Link} to="/login" onClick={() => setAccountAnchor(null)}>Sign In</MenuItem>,
+                    <MenuItem key="register" component={Link} to="/register" onClick={() => setAccountAnchor(null)}>Create Account</MenuItem>
+                ]}
+            </Menu>
             <Drawer open={menuOpen && isMobile} onClose={() => setMenuOpen(false)}
                 sx={{ display: { xs: 'block', sm: 'none' } }}
                 slotProps={{ paper: { sx: { width: 280, maxWidth: '85vw' } } }}>
@@ -103,10 +115,13 @@ export default function Navbar() {
                             { label: 'Shop', to: '/shop' },
                             { label: 'Categories', to: '/#categories' },
                             { label: 'Shopping Cart', to: '/cart' },
-                            ...(!isAuthenticated ? [
+                            ...(isAuthenticated ? [
+                                { label: 'My Account', to: '/profile' },
+                                { label: 'My Orders', to: '/profile?section=orders' }
+                            ] : [
                                 { label: 'Sign In', to: '/login' },
                                 { label: 'Create Account', to: '/register' }
-                            ] : [])
+                            ])
                         ].map(item => (
                             <ListItemButton key={item.to} component={Link} to={item.to} onClick={() => setMenuOpen(false)}>
                                 <ListItemText primary={item.label} />

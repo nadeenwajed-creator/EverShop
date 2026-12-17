@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import { useRemoveCartItem, useUpdateCartItem } from '../../hooks/useCartMutations';
 
-export default function CartItem({ item, disabled }) {
+export default function CartItem({ item, disabled, readOnly = false }) {
     const updateItem = useUpdateCartItem();
     const removeItem = useRemoveCartItem();
     const hasDiscount = item.discount > 0;
@@ -17,18 +17,18 @@ export default function CartItem({ item, disabled }) {
 
     return (
         <Box sx={{
-            display: 'grid', gridTemplateColumns: { xs: '64px minmax(0, 1fr)', sm: '96px minmax(0, 1fr)' },
-            gap: { xs: 1.5, sm: 2 }, p: { xs: 2, sm: 2.5 }, minWidth: 0,
-            bgcolor: 'background.paper', border: '1px solid #D9D2C5', borderRadius: '16px'
+            display: 'grid', gridTemplateColumns: { xs: '64px minmax(0, 1fr)', sm: `${readOnly ? 64 : 96}px minmax(0, 1fr)` },
+            gap: { xs: 1.5, sm: 2 }, p: readOnly ? 0 : { xs: 2, sm: 2.5 }, minWidth: 0,
+            bgcolor: 'background.paper', border: readOnly ? 'none' : '1px solid #D9D2C5', borderRadius: readOnly ? 0 : '16px'
         }}>
             <Box component={Link} to={`/products/${item.productId}`} sx={{ alignSelf: 'start' }}>
-                <Box component="img" src={item.productImage || '/image-placeholder.svg'} alt={item.productName}
+                <Box component="img" src={item.productImage || '/ever-shop.svg'} alt={item.productName}
                     onError={event => {
-                        if (event.currentTarget.getAttribute('src') !== '/image-placeholder.svg') {
-                            event.currentTarget.src = '/image-placeholder.svg';
+                        if (event.currentTarget.getAttribute('src') !== '/ever-shop.svg') {
+                            event.currentTarget.src = '/ever-shop.svg';
                         }
                     }}
-                    sx={{ display: 'block', width: '100%', height: { xs: 64, sm: 96 }, objectFit: 'contain' }} />
+                    sx={{ display: 'block', width: '100%', height: { xs: 64, sm: readOnly ? 64 : 96 }, objectFit: 'contain' }} />
             </Box>
             <Box sx={{ minWidth: 0 }}>
                 <Typography component={Link} to={`/products/${item.productId}`} fontWeight={600}
@@ -49,6 +49,7 @@ export default function CartItem({ item, disabled }) {
                 </Box>
             </Box>
             <Box sx={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2 }}>
+                {readOnly ? <Typography variant="body2">Quantity: {item.count}</Typography> : (
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                     <Button variant="outlined" size="small" aria-label={`Decrease quantity of ${item.productName}`}
                         disabled={disabled || item.count <= 1} onClick={() => changeQuantity(item.count - 1)}
@@ -58,14 +59,15 @@ export default function CartItem({ item, disabled }) {
                         disabled={disabled || item.count >= Number.MAX_SAFE_INTEGER} onClick={() => changeQuantity(item.count + 1)}
                         sx={{ minWidth: 36 }}>+</Button>
                 </Box>
+                )}
                 <Typography fontWeight={600} sx={{ overflowWrap: 'anywhere' }}>
                     Item total: {'\u20aa'}{item.totalPrice.toFixed(2)}
                 </Typography>
-                <Button color="error" size="small" disabled={disabled}
+                {!readOnly && <Button color="error" size="small" disabled={disabled}
                     aria-label={`Remove ${item.productName} from cart`}
                     onClick={() => { if (!disabled) removeItem.mutate({ productId: item.productId }); }}>
                     {removeItem.isPending ? 'Removing...' : 'Remove'}
-                </Button>
+                </Button>}
             </Box>
         </Box>
     );

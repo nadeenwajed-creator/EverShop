@@ -65,7 +65,7 @@ export default function Cart() {
                             <Button variant="outlined" color="error" disabled={busy || isFetching} onClick={() => setConfirmClear(true)}>Clear Cart</Button>
                         </Box>
                     </Box>
-                    <CartSummary totals={data} />
+                    <CartSummary totals={data} checkoutDisabled={busy || isFetching} />
                 </Box>
             )}
             <Dialog open={confirmClear} onClose={() => { if (!busy) setConfirmClear(false); }}

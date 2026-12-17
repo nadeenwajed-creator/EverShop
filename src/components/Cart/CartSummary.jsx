@@ -1,9 +1,10 @@
-import Box from '@mui/material/Box';
+qimport Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
+import { Link } from 'react-router';
 
-export default function CartSummary({ totals }) {
+export default function CartSummary({ totals, showCheckoutButton = true, checkoutDisabled = false }) {
     return (
         <Box sx={{ bgcolor: 'background.paper', border: '1px solid #D9D2C5', borderRadius: '16px', p: { xs: 2, md: 3 }, minWidth: 0 }}>
             <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>Order Summary</Typography>
@@ -27,12 +28,10 @@ export default function CartSummary({ totals }) {
             ) : (
                 <Typography variant="body2" color="text.secondary">Cart totals are currently unavailable.</Typography>
             )}
-            <Button variant="contained" disabled fullWidth disableElevation sx={{ mt: 3, py: 1.2 }}>
+            {showCheckoutButton && <Button component={Link} to="/checkout" variant="contained"
+                disabled={checkoutDisabled || !totals?.items.length} fullWidth disableElevation sx={{ mt: 3, py: 1.2 }}>
                 Proceed to Checkout
-            </Button>
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
-                Checkout is not available yet.
-            </Typography>
+            </Button>}
         </Box>
     );
 }

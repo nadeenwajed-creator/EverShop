@@ -11,6 +11,8 @@ import ResetPassword from './assets/PasswordRecovery/ResetPassword';
 import Shop from './pages/Shop';
 import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import Profile from './pages/Profile';
 
 const router = createBrowserRouter([
     {
@@ -32,6 +34,14 @@ const router = createBrowserRouter([
             {
                 path: 'cart',
                 element: <Cart />
+            },
+            {
+                path: 'checkout',
+                element: <Checkout />
+            },
+            {
+                path: 'profile',
+                element: <Profile />
             }
         ]
     },
