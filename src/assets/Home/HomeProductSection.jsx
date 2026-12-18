@@ -1,3 +1,4 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import { Link } from 'react-router';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -6,8 +7,9 @@ import Alert from '@mui/material/Alert';
 import ProductCard from '../../components/Products/ProductCard';
 
 export default function HomeProductSection({ title, products, categoryId, categoryImage }) {
+    const t = useTranslation();
     return (
-        <Box component="section" aria-label={title} sx={{ minWidth: 0 }}>
+        <Box component="section" aria-label={t(title)} sx={{ minWidth: 0 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                 gap: 2, flexWrap: 'wrap', mb: 2 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0 }}>
@@ -22,18 +24,16 @@ export default function HomeProductSection({ title, products, categoryId, catego
                                 bgcolor: 'background.paper', flexShrink: 0 }} />
                     )}
                     <Typography component="h2" variant="h5" fontWeight={600}
-                        sx={{ overflowWrap: 'anywhere' }}>{title}</Typography>
+                        sx={{ overflowWrap: 'anywhere' }}>{t(title)}</Typography>
                 </Box>
                 {categoryId != null && (
                     <Button component={Link} to={`/shop?categoryId=${encodeURIComponent(categoryId)}`}
-                        size="small" aria-label={`View all ${title}`} sx={{ flexShrink: 0 }}>
-                        View All
-                    </Button>
+                        size="small" aria-label={t('View all {name}', { name: title })} sx={{ flexShrink: 0 }}>{t("View All")}</Button>
                 )}
             </Box>
 
             {products.length === 0 ? (
-                <Alert severity="info">No products available in this collection.</Alert>
+                <Alert severity="info">{t("No products available in this collection.")}</Alert>
             ) : (
                 <Box sx={{
                     display: 'grid', gap: { xs: 1, sm: 2 },

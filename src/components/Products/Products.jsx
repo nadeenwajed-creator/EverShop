@@ -1,3 +1,4 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import { useEffect, useRef } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -14,6 +15,7 @@ export default function Products({
     title = 'All Products',
     onPageChange
 }) {
+    const t = useTranslation();
 
     const { data, isPending, isError } =
         useProducts(categoryId, filters);
@@ -51,9 +53,7 @@ export default function Products({
 
     if (isError) {
         return (
-            <Alert severity="error">
-                Failed to load products.
-            </Alert>
+            <Alert severity="error">{t("Failed to load products.")}</Alert>
         );
     }
 
@@ -61,9 +61,7 @@ export default function Products({
 
     if (!Array.isArray(products)) {
         return (
-            <Alert severity="error">
-                Unexpected products response.
-            </Alert>
+            <Alert severity="error">{t("Unexpected products response.")}</Alert>
         );
     }
 
@@ -78,22 +76,18 @@ export default function Products({
                 component="h2"
                 sx={{ mb: 1, fontWeight: 600 }}
             >
-                {title}
+                {t(title)}
             </Typography>
 
             <Typography
                 variant="body2"
                 color="text.secondary"
                 sx={{ mb: 3 }}
-            >
-                Showing {products.length} of {totalCount} products
-            </Typography>
+            >{t('Showing {count} of {total} products', { count: products.length, total: totalCount })}</Typography>
 
             {products.length === 0 ? (
 
-                <Alert severity="info">
-                    No products found.
-                </Alert>
+                <Alert severity="info">{t("No products found.")}</Alert>
 
             ) : (
 

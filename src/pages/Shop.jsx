@@ -1,3 +1,4 @@
+import { useTranslation } from '../stores/useLanguageStore';
 import { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router';
 
@@ -31,6 +32,7 @@ function isValidPriceRange(min, max) {
 }
 
 export default function Shop() {
+    const t = useTranslation();
     const isDesktop = useMediaQuery('(min-width:1025px)');
     const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -179,37 +181,31 @@ export default function Shop() {
                     id="shop-filter-title"
                     variant="h6"
                     fontWeight={600}
-                >
-                    Filters
-                </Typography>
+                >{t("Filters")}</Typography>
 
                 <Button
                     size="small"
                     onClick={resetFilters}
-                >
-                    Reset All
-                </Button>
+                >{t("Reset All")}</Button>
                 {!isDesktop && (
-                    <IconButton aria-label="Close filters" onClick={() => setFiltersOpen(false)}><CloseIcon /></IconButton>
+                    <IconButton aria-label={t("Close filters")} onClick={() => setFiltersOpen(false)}><CloseIcon /></IconButton>
                 )}
 
             </Box>
 
-            <Typography fontWeight={600}>
-                Category
-            </Typography>
+            <Typography fontWeight={600}>{t("Category")}</Typography>
 
             {categoriesPending && (
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, my: 1 }}>
                     <CircularProgress size={18} />
-                    <Typography variant="body2">Loading categories...</Typography>
+                    <Typography variant="body2">{t("Loading categories...")}</Typography>
                 </Box>
             )}
             {categoriesError && (
-                <Alert severity="error" sx={{ my: 1 }}>Failed to load categories.</Alert>
+                <Alert severity="error" sx={{ my: 1 }}>{t("Failed to load categories.")}</Alert>
             )}
             {!categoriesPending && !categoriesError && categories.length === 0 && (
-                <Alert severity="info" sx={{ my: 1 }}>No categories available.</Alert>
+                <Alert severity="info" sx={{ my: 1 }}>{t("No categories available.")}</Alert>
             )}
 
             <RadioGroup
@@ -222,7 +218,7 @@ export default function Shop() {
                 <FormControlLabel
                     value=""
                     control={<Radio size="small" />}
-                    label="All Categories"
+                    label={t("All Categories")}
                 />
 
                 {categories.map(category => (
@@ -244,9 +240,7 @@ export default function Shop() {
             <Typography
                 fontWeight={600}
                 sx={{ mb: 2 }}
-            >
-                Price Range
-            </Typography>
+            >{t("Price Range")}</Typography>
 
             <Box sx={{
                 display: 'flex',
@@ -254,7 +248,7 @@ export default function Shop() {
             }}>
 
                 <TextField
-                    label="Min"
+                    label={t("Min")}
                     type="number"
                     size="small"
                     fullWidth
@@ -264,7 +258,7 @@ export default function Shop() {
                 />
 
                 <TextField
-                    label="Max"
+                    label={t("Max")}
                     type="number"
                     size="small"
                     fullWidth
@@ -279,16 +273,12 @@ export default function Shop() {
                 <Typography
                     variant="caption"
                     color="error"
-                >
-                    Enter a valid price range. Results use the last valid range.
-                </Typography>
+                >{t("Enter a valid price range. Results use the last valid range.")}</Typography>
             )}
 
             <Divider sx={{ my: 2 }} />
 
-            <Typography fontWeight={600}>
-                Minimum Rating
-            </Typography>
+            <Typography fontWeight={600}>{t("Minimum Rating")}</Typography>
 
             <RadioGroup
                 value={minRate}
@@ -301,25 +291,25 @@ export default function Shop() {
                 <FormControlLabel
                     value=""
                     control={<Radio size="small" />}
-                    label="All Ratings"
+                    label={t("All Ratings")}
                 />
 
                 <FormControlLabel
                     value="4.5"
                     control={<Radio size="small" />}
-                    label="4.5 Stars & up"
+                    label={t("4.5 Stars & up")}
                 />
 
                 <FormControlLabel
                     value="4"
                     control={<Radio size="small" />}
-                    label="4 Stars & up"
+                    label={t("4 Stars & up")}
                 />
 
                 <FormControlLabel
                     value="3"
                     control={<Radio size="small" />}
-                    label="3 Stars & up"
+                    label={t("3 Stars & up")}
                 />
 
             </RadioGroup>
@@ -343,9 +333,7 @@ export default function Shop() {
                         color: 'primary.main',
                         textDecoration: 'none'
                     }}
-                >
-                    Home
-                </Box>
+                >{t("Home")}</Box>
                 {' / Shop'}
             </Typography>
 
@@ -358,7 +346,7 @@ export default function Shop() {
                     mb: 3
                 }}
             >
-                {selectedCategory?.name || 'All Products'}
+                {selectedCategory?.name || t("All Products")}
             </Typography>
 
             <Box sx={{
@@ -371,7 +359,7 @@ export default function Shop() {
                 <TextField
                     fullWidth
                     size="small"
-                    label="Search products"
+                    label={t("Search products")}
                     value={search}
                     onChange={(event) => {
                         setSearch(event.target.value);
@@ -382,7 +370,7 @@ export default function Shop() {
                 <TextField
                     select
                     size="small"
-                    label="Sort by"
+                    label={t("Sort by")}
                     value={sort}
                     onChange={(event) => {
                         setSort(event.target.value);
@@ -394,32 +382,20 @@ export default function Shop() {
                     }}
                 >
 
-                    <MenuItem value="default">
-                        Default
-                    </MenuItem>
+                    <MenuItem value="default">{t("Default")}</MenuItem>
 
-                    <MenuItem value="priceLow">
-                        Price: Low to High
-                    </MenuItem>
+                    <MenuItem value="priceLow">{t("Price: Low to High")}</MenuItem>
 
-                    <MenuItem value="priceHigh">
-                        Price: High to Low
-                    </MenuItem>
+                    <MenuItem value="priceHigh">{t("Price: High to Low")}</MenuItem>
 
-                    <MenuItem value="rating">
-                        Top Rated
-                    </MenuItem>
+                    <MenuItem value="rating">{t("Top Rated")}</MenuItem>
 
-                    <MenuItem value="name">
-                        Name: A-Z
-                    </MenuItem>
+                    <MenuItem value="name">{t("Name: A-Z")}</MenuItem>
 
                 </TextField>
                 {!isDesktop && (
                     <Button variant="outlined" startIcon={<FilterListIcon />} onClick={() => setFiltersOpen(true)}
-                        aria-haspopup="dialog" aria-expanded={filtersOpen} sx={{ flexShrink: 0 }}>
-                        Filters
-                    </Button>
+                        aria-haspopup="dialog" aria-expanded={filtersOpen} sx={{ flexShrink: 0 }}>{t("Filters")}</Button>
                 )}
 
             </Box>
@@ -440,7 +416,7 @@ export default function Shop() {
                     <Products
                         categoryId={categoryId}
                         filters={filters}
-                        title={selectedCategory?.name || 'All Products'}
+                        title={selectedCategory?.name || t("All Products")}
                         onPageChange={changePage}
                     />
                 </Box>
@@ -455,7 +431,7 @@ export default function Shop() {
                         {filterPanel}
                         <Box sx={{ p: 2, borderTop: 1, borderColor: 'border.main' }}>
                             <Button fullWidth variant="contained" disableElevation disabled={invalidPrice}
-                                onClick={() => setFiltersOpen(false)}>Apply Filters</Button>
+                                onClick={() => setFiltersOpen(false)}>{t("Apply Filters")}</Button>
                         </Box>
                     </Box>
                 </Drawer>

@@ -1,3 +1,4 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useForm } from 'react-hook-form';
@@ -14,6 +15,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import { registerSchema } from '../../schemas/authSchemas';
 
 export default function Register() {
+    const t = useTranslation();
 
     const [serverError, setServerError] = useState('');
     const [success, setSuccess] = useState(false);
@@ -150,8 +152,9 @@ export default function Register() {
                     textAlign: 'center',
                     p: { sm: 2, md: 4 },
                     pr: { sm: 5, md: 7 },
-                    clipPath:
-                        'polygon(0 0, 90% 0, 100% 100%, 0 100%)'
+                    clipPath: theme => theme.direction === 'rtl'
+                        ? 'polygon(10% 0, 100% 0, 100% 100%, 0 100%)'
+                        : 'polygon(0 0, 90% 0, 100% 100%, 0 100%)'
                 }}>
 
                     <Typography sx={{
@@ -172,9 +175,7 @@ export default function Register() {
                         fontSize: { sm: '9px', md: '10px' },
                         letterSpacing: '2px',
                         fontWeight: 500
-                    }}>
-                        DISCOVER. SHOP. ENJOY.
-                    </Typography>
+                    }}>{t("DISCOVER. SHOP. ENJOY.")}</Typography>
 
                     <Typography sx={{
                         fontSize: { sm: '22px', md: '30px' },
@@ -182,20 +183,14 @@ export default function Register() {
                         lineHeight: 1.3,
                         mt: 3,
                         mb: 2
-                    }}>
-                        Your next
-                        <br />
-                        favorite awaits.
-                    </Typography>
+                    }}>{t("Your next")}<br />{t("favorite awaits.")}</Typography>
 
                     <Typography sx={{
                         fontSize: { sm: '12px', md: '13px' },
                         lineHeight: 1.7,
                         maxWidth: 280,
                         opacity: 0.9
-                    }}>
-                        Discover new products and enjoy a simpler shopping experience.
-                    </Typography>
+                    }}>{t("Discover new products and enjoy a simpler shopping experience.")}</Typography>
 
                 </Box>
 
@@ -211,9 +206,7 @@ export default function Register() {
                             to="/"
                             size="small"
                             sx={{ p: 0 }}
-                        >
-                            ← Back to Home
-                        </Button>
+                        >{t("← Back to Home")}</Button>
                     </Box>
 
                     <Typography variant="overline" sx={{
@@ -223,9 +216,7 @@ export default function Register() {
                         letterSpacing: '1.5px',
                         color: 'text.secondary',
                         mb: 0.5
-                    }}>
-                        Join EverShop
-                    </Typography>
+                    }}>{t("Join EverShop")}</Typography>
 
                     <Typography variant="h4" sx={{
                         fontSize: {
@@ -235,21 +226,16 @@ export default function Register() {
                         },
                         fontWeight: 700,
                         mb: 2.5
-                    }}>
-                        Create your account.
-                    </Typography>
+                    }}>{t("Create your account.")}</Typography>
 
                     {serverError && (
                         <Alert severity="error" sx={{ mb: 2 }}>
-                            {serverError}
+                            {t(serverError)}
                         </Alert>
                     )}
 
                     {success && (
-                        <Alert severity="success" sx={{ mb: 2 }}>
-                            Account created successfully.
-                            Please confirm your email before signing in.
-                        </Alert>
+                        <Alert severity="success" sx={{ mb: 2 }}>{t("Account created successfully. Please confirm your email before signing in.")}</Alert>
                     )}
 
                     <Box
@@ -272,7 +258,7 @@ export default function Register() {
 
                                 <TextField
                                     key={field.name}
-                                    label={field.label}
+                                    label={t(field.label)}
                                     type={
                                         field.type === 'password'
                                         && showPassword
@@ -285,12 +271,12 @@ export default function Register() {
                                     inputRef={ref}
                                     error={!!errors[field.name]}
                                     helperText={
-                                        errors[field.name]?.message
+                                        t(errors[field.name]?.message
                                         || (
                                             field.name === 'password'
-                                                ? 'At least 8 characters and one capital letter.'
+                                                ? t("At least 8 characters and one capital letter.")
                                                 : undefined
-                                        )
+                                        ))
                                     }
                                     slotProps={
                                         field.name === 'password'
@@ -307,8 +293,8 @@ export default function Register() {
                                                                 }
                                                             >
                                                                 {showPassword
-                                                                    ? 'Hide'
-                                                                    : 'Show'}
+                                                                    ? t("Hide")
+                                                                    : t("Show")}
                                                             </Button>
 
                                                         </InputAdornment>
@@ -335,8 +321,8 @@ export default function Register() {
                             }}
                         >
                             {isSubmitting
-                                ? 'Creating account...'
-                                : 'Create Account'}
+                                ? t("Creating account...")
+                                : t("Create Account")}
                         </Button>
 
                     </Box>
@@ -345,8 +331,7 @@ export default function Register() {
                         mt: 2.5,
                         textAlign: 'center',
                         fontSize: '13px'
-                    }}>
-                        Already have an account?{' '}
+                    }}>{t("Already have an account?")}{' '}
 
                         <Box
                             component={Link}
@@ -356,9 +341,7 @@ export default function Register() {
                                 fontWeight: 600,
                                 textDecoration: 'underline'
                             }}
-                        >
-                            Sign In
-                        </Box>
+                        >{t("Sign In")}</Box>
 
                     </Typography>
 

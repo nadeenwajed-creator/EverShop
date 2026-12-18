@@ -1,11 +1,13 @@
+import { useLanguageStore } from '../stores/useLanguageStore';
 import { useQuery } from '@tanstack/react-query';
 import axiosInstance from '../api/axiosInstance';
 
 export const useProduct = (id) => {
+    const language = useLanguageStore(state => state.language);
 
     const getProduct = async () => {
 
-        const response = await axiosInstance.get(`/Products/${id}`);
+        const response = await axiosInstance.get(`/Products/${id}`, { language });
 
         const product = response.data?.response;
         const isPrice = value => (typeof value === 'number'
@@ -30,7 +32,7 @@ export const useProduct = (id) => {
                 ? product.reviews.filter(review => review && typeof review === 'object'
                     && !Array.isArray(review)).map(review => ({
                     ...review,
-                    userName: typeof review.userName === 'string' ? review.userName : 'Customer',
+                    userName: typeof review.userName === 'string' ? review.userName : '',
                     comment: typeof review.comment === 'string' ? review.comment : '',
                     createdAt: typeof review.createdAt === 'string' ? review.createdAt : '',
                     rating: Number.isFinite(Number(review.rating))
@@ -45,7 +47,7 @@ export const useProduct = (id) => {
     };
 
     return useQuery({
-        queryKey: ['Product', id],
+        queryKey: ['Product', id, language],
         queryFn: getProduct,
         staleTime: 1000 * 60 * 5,
         enabled: !!id

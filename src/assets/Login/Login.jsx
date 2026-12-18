@@ -1,3 +1,4 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
@@ -15,6 +16,7 @@ import { loginSchema } from '../../schemas/authSchemas';
 import { useAuthStore } from '../../stores/useAuthStore';
 
 export default function Login() {
+    const t = useTranslation();
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -126,9 +128,7 @@ export default function Login() {
                             to="/"
                             size="small"
                             sx={{ p: 0 }}
-                        >
-                            ← Back to Home
-                        </Button>
+                        >{t("← Back to Home")}</Button>
                     </Box>
 
                     <Typography variant="overline" sx={{
@@ -138,9 +138,7 @@ export default function Login() {
                         letterSpacing: '1.5px',
                         color: 'text.secondary',
                         mb: 0.5
-                    }}>
-                        Welcome Back
-                    </Typography>
+                    }}>{t("Welcome Back")}</Typography>
 
                     <Typography variant="h4" sx={{
                         fontSize: {
@@ -150,19 +148,15 @@ export default function Login() {
                         },
                         fontWeight: 700,
                         mb: 3
-                    }}>
-                        Good to see you again.
-                    </Typography>
+                    }}>{t("Good to see you again.")}</Typography>
 
                     {location.state?.passwordReset === true && (
-                        <Alert severity="success" sx={{ mb: 2 }}>
-                            Your password has been reset. Sign in with your new password.
-                        </Alert>
+                        <Alert severity="success" sx={{ mb: 2 }}>{t("Your password has been reset. Sign in with your new password.")}</Alert>
                     )}
 
                     {serverError && (
                         <Alert severity="error" sx={{ mb: 2 }}>
-                            {serverError}
+                            {t(serverError)}
                         </Alert>
                     )}
 
@@ -178,7 +172,7 @@ export default function Login() {
                     >
 
                         <TextField
-                            label="Email Address"
+                            label={t("Email Address")}
                             type="email"
                             autoComplete="email"
                             size="small"
@@ -186,11 +180,11 @@ export default function Login() {
                             {...emailField}
                             inputRef={emailRef}
                             error={!!errors.email}
-                            helperText={errors.email?.message}
+                            helperText={t(errors.email?.message)}
                         />
 
                         <TextField
-                            label="Password"
+                            label={t("Password")}
                             type={showPassword ? 'text' : 'password'}
                             autoComplete="current-password"
                             size="small"
@@ -198,7 +192,7 @@ export default function Login() {
                             {...passwordField}
                             inputRef={passwordRef}
                             error={!!errors.password}
-                            helperText={errors.password?.message}
+                            helperText={t(errors.password?.message)}
                             slotProps={{
                                 input: {
                                     endAdornment: (
@@ -210,7 +204,7 @@ export default function Login() {
                                                     setShowPassword(!showPassword)
                                                 }
                                             >
-                                                {showPassword ? 'Hide' : 'Show'}
+                                                {showPassword ? t("Hide") : t("Show")}
                                             </Button>
                                         </InputAdornment>
                                     )
@@ -226,9 +220,7 @@ export default function Login() {
                                 alignSelf: 'flex-end',
                                 p: 0
                             }}
-                        >
-                            Forgot Password?
-                        </Button>
+                        >{t("Forgot Password?")}</Button>
 
                         <Button
                             type="submit"
@@ -237,7 +229,7 @@ export default function Login() {
                             disableElevation
                             sx={{ py: 1.2, fontSize: '14px' }}
                         >
-                            {isSubmitting ? 'Signing in...' : 'Sign In'}
+                            {isSubmitting ? t("Signing in...") : t("Sign In")}
                         </Button>
 
                     </Box>
@@ -246,8 +238,7 @@ export default function Login() {
                         mt: 3,
                         textAlign: 'center',
                         fontSize: '13px'
-                    }}>
-                        Don't have an account?{' '}
+                    }}>{t("Don't have an account?")}{' '}
 
                         <Box
                             component={Link}
@@ -257,9 +248,7 @@ export default function Login() {
                                 fontWeight: 600,
                                 textDecoration: 'underline'
                             }}
-                        >
-                            Create Account
-                        </Box>
+                        >{t("Create Account")}</Box>
                     </Typography>
 
                 </Box>
@@ -274,8 +263,9 @@ export default function Login() {
                     textAlign: 'center',
                     p: { sm: 2, md: 4 },
                     pl: { sm: 5, md: 7 },
-                    clipPath:
-                        'polygon(10% 0, 100% 0, 100% 100%, 0 100%)'
+                    clipPath: theme => theme.direction === 'rtl'
+                        ? 'polygon(0 0, 90% 0, 100% 100%, 0 100%)'
+                        : 'polygon(10% 0, 100% 0, 100% 100%, 0 100%)'
                 }}>
 
                     <Typography sx={{
@@ -296,9 +286,7 @@ export default function Login() {
                         fontSize: { sm: '9px', md: '10px' },
                         letterSpacing: '2px',
                         fontWeight: 500
-                    }}>
-                        DISCOVER. SHOP. ENJOY.
-                    </Typography>
+                    }}>{t("DISCOVER. SHOP. ENJOY.")}</Typography>
 
                     <Typography sx={{
                         fontSize: { sm: '22px', md: '30px' },
@@ -306,20 +294,14 @@ export default function Login() {
                         lineHeight: 1.3,
                         mt: 3,
                         mb: 2
-                    }}>
-                        Shop smarter.
-                        <br />
-                        Live better.
-                    </Typography>
+                    }}>{t("Shop smarter.")}<br />{t("Live better.")}</Typography>
 
                     <Typography sx={{
                         fontSize: { sm: '12px', md: '13px' },
                         lineHeight: 1.7,
                         maxWidth: 280,
                         opacity: 0.9
-                    }}>
-                        Your everyday essentials, all in one place.
-                    </Typography>
+                    }}>{t("Your everyday essentials, all in one place.")}</Typography>
 
                 </Box>
 

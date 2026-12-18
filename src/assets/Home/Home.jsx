@@ -1,3 +1,4 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import Container from '@mui/material/Container';
@@ -12,6 +13,7 @@ import BannerSlider from './BannerSlider';
 import HomeProductSection from './HomeProductSection';
 
 export default function Home() {
+    const t = useTranslation();
     const { data: home, isPending, isError, refetch, isFetching } = useHome();
     const { hash } = useLocation();
     const [visibleSections, setVisibleSections] = useState(4);
@@ -27,8 +29,8 @@ export default function Home() {
     if (isPending) {
         return (
             <Container maxWidth="lg" sx={{ py: 8, textAlign: 'center' }}>
-                <CircularProgress aria-label="Loading Home" />
-                <Typography sx={{ mt: 2 }}>Loading your shop...</Typography>
+                <CircularProgress aria-label={t("Loading Home")} />
+                <Typography sx={{ mt: 2 }}>{t("Loading your shop...")}</Typography>
             </Container>
         );
     }
@@ -37,10 +39,8 @@ export default function Home() {
         return (
             <Container maxWidth="lg" sx={{ py: 4 }}>
                 <Alert severity="error" action={
-                    <Button color="inherit" disabled={isFetching} onClick={() => refetch()}>Retry</Button>
-                }>
-                    Unable to load the Home page. Please try again.
-                </Alert>
+                    <Button color="inherit" disabled={isFetching} onClick={() => refetch()}>{t("Retry")}</Button>
+                }>{t("Unable to load the Home page. Please try again.")}</Alert>
             </Container>
         );
     }
@@ -50,16 +50,12 @@ export default function Home() {
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 4, md: 5 } }}>
                 <BannerSlider banners={home.banners} />
 
-                <Box component="section" id="categories" aria-label="Shop by Category"
+                <Box component="section" id="categories" aria-label={t("Shop by Category")}
                     sx={{ scrollMarginTop: { xs: 72, sm: 80 } }}>
-                    <Typography component="h2" variant="h5" fontWeight={600} sx={{ mb: 1 }}>
-                        Shop by Category
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-                        Explore our product categories.
-                    </Typography>
+                    <Typography component="h2" variant="h5" fontWeight={600} sx={{ mb: 1 }}>{t("Shop by Category")}</Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>{t("Explore our product categories.")}</Typography>
                     {home.categories.length === 0 ? (
-                        <Alert severity="info">No categories available.</Alert>
+                        <Alert severity="info">{t("No categories available.")}</Alert>
                     ) : (
                         <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: {
                             xs: 'repeat(2, minmax(0, 1fr))',
@@ -71,10 +67,10 @@ export default function Home() {
                     )}
                 </Box>
 
-                <HomeProductSection title="Today's Deals" products={home.deals} />
-                <HomeProductSection title="New Arrivals" products={home.newArrivals} />
-                <HomeProductSection title="Best Sellers" products={home.bestSellers} />
-                <HomeProductSection title="Top Rated" products={home.topRated} />
+                <HomeProductSection title={t("Today's Deals")} products={home.deals} />
+                <HomeProductSection title={t("New Arrivals")} products={home.newArrivals} />
+                <HomeProductSection title={t("Best Sellers")} products={home.bestSellers} />
+                <HomeProductSection title={t("Top Rated")} products={home.topRated} />
 
                 {home.categorySections.slice(0, visibleSections).map(section => (
                     <HomeProductSection key={section.categoryId} title={section.categoryName}
@@ -82,13 +78,11 @@ export default function Home() {
                         categoryImage={section.categoryImage} />
                 ))}
                 {home.categorySections.length === 0 && (
-                    <Alert severity="info">No category collections available.</Alert>
+                    <Alert severity="info">{t("No category collections available.")}</Alert>
                 )}
                 {visibleSections < home.categorySections.length && (
                     <Box sx={{ textAlign: 'center' }}>
-                        <Button variant="outlined" onClick={() => setVisibleSections(count => count + 4)}>
-                            Show more collections
-                        </Button>
+                        <Button variant="outlined" onClick={() => setVisibleSections(count => count + 4)}>{t("Show more collections")}</Button>
                     </Box>
                 )}
             </Box>

@@ -1,3 +1,4 @@
+import { translate as t } from '../stores/useLanguageStore';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import { toast } from 'react-toastify';
@@ -33,12 +34,12 @@ export function useAddReview(productId) {
         },
         onSuccess: async () => {
             if (useAuthStore.getState().sessionId !== sessionId) return;
-            toast.success('Review submitted successfully!');
-            await queryClient.invalidateQueries({ queryKey: ['Product', productId], exact: true });
+            toast.success(t('Review submitted successfully!'));
+            await queryClient.invalidateQueries({ queryKey: ['Product', productId] });
         },
         onError: error => {
             if (!axios.isCancel(error) && useAuthStore.getState().sessionId === sessionId) {
-                toast.error(getReviewError(error));
+                toast.error(t(getReviewError(error)));
             }
         }
     });

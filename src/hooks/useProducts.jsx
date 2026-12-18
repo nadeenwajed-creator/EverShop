@@ -1,13 +1,16 @@
+import { useLanguageStore } from '../stores/useLanguageStore';
 import { useQuery } from '@tanstack/react-query';
 import axiosInstance from '../api/axiosInstance';
 
 export const useProducts = (categoryId, filters = {}) => {
+    const language = useLanguageStore(state => state.language);
 
     const getProducts = async () => {
 
         const response = await axiosInstance.get(
             '/Products',
             {
+                language,
                 params: {
                     categoryId: categoryId || undefined,
                     ...filters
@@ -50,7 +53,7 @@ export const useProducts = (categoryId, filters = {}) => {
     };
 
     return useQuery({
-        queryKey: ['Products', categoryId, filters],
+        queryKey: ['Products', categoryId, filters, language],
         queryFn: getProducts,
         staleTime: 1000 * 60 * 5
     });

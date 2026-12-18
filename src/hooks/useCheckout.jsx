@@ -1,3 +1,4 @@
+import { translate as t, useLanguageStore } from "../stores/useLanguageStore";
 import { useMutation, useMutationState, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import { toast } from 'react-toastify';
@@ -9,6 +10,8 @@ const successMessage = 'Checkout request submitted successfully!';
 const uncertainMessage = 'No reliable checkout result is available. Your request may have reached the store. Do not submit again or assume payment was made. Contact the store to check the status.';
 
 export const useCheckout = () => {
+    const language = useLanguageStore(state => state.language);
+
     const queryClient = useQueryClient();
     const sessionId = useAuthStore(state => state.sessionId);
     const mutationKey = ['Cart', sessionId, 'checkout'];
@@ -22,9 +25,9 @@ export const useCheckout = () => {
 
     const refreshCart = async () => {
         if (useAuthStore.getState().sessionId !== sessionId) return;
-        await queryClient.cancelQueries({ queryKey: ['Cart', sessionId], exact: true });
+        await queryClient.cancelQueries({ queryKey: ['Cart', sessionId] });
         if (useAuthStore.getState().sessionId !== sessionId) return;
-        await queryClient.invalidateQueries({ queryKey: ['Cart', sessionId], exact: true });
+        await queryClient.invalidateQueries({ queryKey: ['Cart', sessionId] });
     };
 
     const mutation = useMutation({
@@ -59,10 +62,10 @@ export const useCheckout = () => {
             let submitted = false;
 
             try {
-                await queryClient.cancelQueries({ queryKey: ['Cart', sessionId], exact: true });
-                await queryClient.refetchQueries({ queryKey: ['Cart', sessionId], exact: true, type: 'active' }, { throwOnError: true });
+                await queryClient.cancelQueries({ queryKey: ['Cart', sessionId] });
+                await queryClient.refetchQueries({ queryKey: ['Cart', sessionId, language], exact: true, type: 'all' }, { throwOnError: true });
                 if (controller.signal.aborted) throw new axios.CanceledError('The authentication session changed.');
-                const cartState = queryClient.getQueryState(['Cart', sessionId]);
+                const cartState = queryClient.getQueryState(['Cart', sessionId, language]);
                 const cart = cartState?.data;
                 if (cartState?.status !== 'success' || !cart?.items.length) {
                     throw createCheckoutError('Your cart is empty or unavailable. Review your cart before checking out.', 'ERR_CHECKOUT_VALIDATION');
@@ -91,7 +94,7 @@ export const useCheckout = () => {
                 if (submitted && !error.code?.startsWith('ERR_CHECKOUT_')
                     && (!error.response || error.response.status >= 500)) {
                     throw createCheckoutError(error.response
-                        ? `${getCheckoutError(error)} ${uncertainMessage}` : uncertainMessage, 'ERR_CHECKOUT_UNCERTAIN');
+                        ? `${getCheckoutError(error)}\n${uncertainMessage}` : uncertainMessage, 'ERR_CHECKOUT_UNCERTAIN');
                 }
                 throw error;
             } finally {
@@ -101,16 +104,16 @@ export const useCheckout = () => {
         },
         onSuccess: async () => {
             if (useAuthStore.getState().sessionId !== sessionId) return;
-            toast.success(successMessage);
+            toast.success(t(successMessage));
             await Promise.all([
                 refreshCart(),
-                queryClient.invalidateQueries({ queryKey: ['Profile', sessionId], exact: true })
+                queryClient.invalidateQueries({ queryKey: ['Profile', sessionId] })
             ]);
         },
         onError: async error => {
             if (axios.isCancel(error) || error.code === 'ERR_CHECKOUT_BUSY') return;
             if (useAuthStore.getState().sessionId !== sessionId) return;
-            toast.error(getCheckoutError(error));
+            toast.error(t(getCheckoutError(error)));
             if (error.code === 'ERR_CHECKOUT_UNCERTAIN') await refreshCart();
         }
     });

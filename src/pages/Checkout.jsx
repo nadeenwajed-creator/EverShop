@@ -1,3 +1,4 @@
+import { useTranslation } from '../stores/useLanguageStore';
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { useIsMutating } from '@tanstack/react-query';
@@ -38,6 +39,7 @@ function getStripeCheckoutUrl(value) {
 }
 
 export default function Checkout() {
+    const t = useTranslation();
     const [redirectError, setRedirectError] = useState('');
     const isAuthenticated = useAuthStore(state => state.isAuthenticated);
     const sessionId = useAuthStore(state => state.sessionId);
@@ -74,37 +76,35 @@ export default function Checkout() {
     return (
         <Container maxWidth="lg" sx={{ py: 4 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2, mb: 3 }}>
-                <Typography variant="h4" fontWeight={700} sx={{ fontSize: { xs: 26, md: 34 } }}>Checkout</Typography>
-                <Button component={Link} to="/cart" variant="outlined" disabled={busy}>Back to Cart</Button>
+                <Typography variant="h4" fontWeight={700} sx={{ fontSize: { xs: 26, md: 34 } }}>{t("Checkout")}</Typography>
+                <Button component={Link} to="/cart" variant="outlined" disabled={busy}>{t("Back to Cart")}</Button>
             </Box>
             {checkout.successMessage && (
                 <Alert severity="success" sx={{ mb: 2, '& .MuiAlert-message': { minWidth: 0 } }}>
-                    {checkout.successMessage}
-                    <Button component={Link} to="/profile?section=orders" size="small" sx={{ display: 'flex', mt: 1 }}>
-                        View My Orders
-                    </Button>
+                    {t(checkout.successMessage)}
+                    <Button component={Link} to="/profile?section=orders" size="small" sx={{ display: 'flex', mt: 1 }}>{t("View My Orders")}</Button>
                 </Alert>
             )}
             {checkout.outcomeMessage && (
                 <Alert severity="warning" sx={{ mb: 2, overflowWrap: 'anywhere' }}>
-                    <AlertTitle>Order and payment status unconfirmed</AlertTitle>
-                    {checkout.outcomeMessage}
+                    <AlertTitle>{t("Order and payment status unconfirmed")}</AlertTitle>
+                    {t(checkout.outcomeMessage)}
                 </Alert>
             )}
-            {redirectError && <Alert severity="warning" sx={{ mb: 2 }}>{redirectError}</Alert>}
+            {redirectError && <Alert severity="warning" sx={{ mb: 2 }}>{t(redirectError)}</Alert>}
             {checkout.errorMessage && (
-                <Alert severity="error" sx={{ mb: 2, overflowWrap: 'anywhere' }}>{checkout.errorMessage}</Alert>
+                <Alert severity="error" sx={{ mb: 2, overflowWrap: 'anywhere' }}>{t(checkout.errorMessage)}</Alert>
             )}
             {isPending ? (
-                <Box sx={{ textAlign: 'center', py: 8 }}><CircularProgress aria-label="Loading checkout" /></Box>
+                <Box sx={{ textAlign: 'center', py: 8 }}><CircularProgress aria-label={t("Loading checkout")} /></Box>
             ) : isError ? (
                 <Alert severity="error" sx={{ overflowWrap: 'anywhere' }} action={
-                    <Button color="inherit" size="small" disabled={isFetching || busy} onClick={() => refetch()}>Retry</Button>
-                }>{getCartError(error)}</Alert>
+                    <Button color="inherit" size="small" disabled={isFetching || busy} onClick={() => refetch()}>{t("Retry")}</Button>
+                }>{t(getCartError(error))}</Alert>
             ) : cart.items.length === 0 ? (
                 <Box sx={{ textAlign: 'center', bgcolor: 'background.paper', borderRadius: '16px', border: 1, borderColor: 'border.main', p: { xs: 3, md: 6 } }}>
-                    <Typography variant="h6" sx={{ mb: 2 }}>Your cart is empty.</Typography>
-                    <Button component={Link} to="/shop" variant="contained" disableElevation>Continue Shopping</Button>
+                    <Typography variant="h6" sx={{ mb: 2 }}>{t("Your cart is empty.")}</Typography>
+                    <Button component={Link} to="/shop" variant="contained" disableElevation>{t("Continue Shopping")}</Button>
                 </Box>
             ) : (
                 <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 2fr) minmax(0, 1fr)' }, gap: 3, alignItems: 'start' }}>
@@ -112,26 +112,24 @@ export default function Checkout() {
                         bgcolor: 'background.paper', border: 1, borderColor: 'border.main', borderRadius: '16px',
                         p: { xs: 2, md: 3 }, minWidth: 0
                     }}>
-                        <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>Review Your Items</Typography>
+                        <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>{t("Review Your Items")}</Typography>
                         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                             {cart.items.map(item => <CartItem key={item.productId} item={item} readOnly />)}
                         </Box>
                         <Divider sx={{ my: 3 }} />
                         <Controller name="PaymentMethod" control={control} render={({ field }) => (
                             <FormControl error={!!errors.PaymentMethod} disabled={disabled}>
-                                <FormLabel id="checkout-payment-label">Payment Method</FormLabel>
+                                <FormLabel id="checkout-payment-label">{t("Payment Method")}</FormLabel>
                                 <RadioGroup {...field} aria-labelledby="checkout-payment-label">
-                                    <FormControlLabel value="Visa" control={<Radio />} label="Visa" />
+                                    <FormControlLabel value="Visa" control={<Radio />} label={t("Visa")} />
                                 </RadioGroup>
                                 {errors.PaymentMethod && <FormHelperText>{errors.PaymentMethod.message}</FormHelperText>}
                             </FormControl>
                         )} />
-                        <Typography variant="body2" color="text.secondary" sx={{ mt: 1, mb: 2 }}>
-                            Review your items and payment method before submitting. No card details are collected on this page.
-                        </Typography>
+                        <Typography variant="body2" color="text.secondary" sx={{ mt: 1, mb: 2 }}>{t("Review your items and payment method before submitting. No card details are collected on this page.")}</Typography>
                         <Button type="submit" variant="contained" fullWidth disableElevation disabled={disabled}
                             sx={{ py: 1.2 }}>
-                            {checkout.isPending ? 'Submitting...' : checkout.successMessage ? 'Submitted' : 'Place Order'}
+                            {checkout.isPending ? t("Submitting...") : checkout.successMessage ? t("Submitted") : t("Place Order")}
                         </Button>
                     </Box>
                     <CartSummary totals={cart} showCheckoutButton={false} />

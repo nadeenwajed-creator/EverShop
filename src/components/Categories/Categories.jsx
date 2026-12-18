@@ -1,3 +1,4 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -7,6 +8,7 @@ import { useCategories } from '../../hooks/useCategories';
 import CategoryItem from './CategoryItem';
 
 export default function Categories() {
+    const t = useTranslation();
 
     const {
         data,
@@ -28,17 +30,13 @@ export default function Categories() {
 
     if (isError) {
         return (
-            <Alert severity="error">
-                Failed to load categories.
-            </Alert>
+            <Alert severity="error">{t("Failed to load categories.")}</Alert>
         );
     }
 
     if (!Array.isArray(data) || data.length === 0) {
         return (
-            <Alert severity="info">
-                No categories available.
-            </Alert>
+            <Alert severity="info">{t("No categories available.")}</Alert>
         );
     }
 
@@ -49,17 +47,13 @@ export default function Categories() {
                 variant="h5"
                 component="h2"
                 sx={{ mb: 1 }}
-            >
-                Shop by Category
-            </Typography>
+            >{t("Shop by Category")}</Typography>
 
             <Typography
                 color="text.secondary"
                 variant="body2"
                 sx={{ mb: 3 }}
-            >
-                Explore our product categories.
-            </Typography>
+            >{t("Explore our product categories.")}</Typography>
 
             <Box sx={{
                 display: 'grid',

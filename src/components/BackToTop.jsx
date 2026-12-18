@@ -1,9 +1,11 @@
+import { useTranslation } from '../stores/useLanguageStore';
 import { useEffect, useState } from 'react';
 import IconButton from '@mui/material/IconButton';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 export default function BackToTop() {
+    const t = useTranslation();
     const [visible, setVisible] = useState(false);
     const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
@@ -17,7 +19,7 @@ export default function BackToTop() {
     if (!visible) return null;
 
     return (
-        <IconButton aria-label="Back to top"
+        <IconButton aria-label={t("Back to top")}
             onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' })}
             sx={{
                 position: 'fixed',

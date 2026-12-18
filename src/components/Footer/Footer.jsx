@@ -1,9 +1,11 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import { Link } from 'react-router';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 export default function Footer() {
+    const t = useTranslation();
     const linkStyles = {
         display: 'block', color: 'inherit', textDecoration: 'none',
         fontSize: { xs: 13, sm: 14, md: 16 }, lineHeight: 1.9,
@@ -38,9 +40,7 @@ export default function Footer() {
                             EverShop
                         </Typography>
 
-                        <Typography variant="body2" sx={{ mt: { xs: 1, md: 2 }, fontSize: { xs: 13, sm: 14 } }}>
-                            Discover. Shop. Enjoy.
-                        </Typography>
+                        <Typography variant="body2" sx={{ mt: { xs: 1, md: 2 }, fontSize: { xs: 13, sm: 14 } }}>{t("Discover. Shop. Enjoy.")}</Typography>
                     </Box>
 
                     <Box sx={{ display: 'grid', gap: { xs: 2, md: 4 },
@@ -48,25 +48,25 @@ export default function Footer() {
                         '@media (max-width: 279.95px)': { gridTemplateColumns: 'minmax(0, 1fr)' },
                         '& h6': { fontSize: { xs: 14, sm: 16, md: 20 }, fontWeight: 600, mb: 0.5 } }}>
                       <Box>
-                        <Typography variant="h6">Shopping</Typography>
+                        <Typography variant="h6">{t("Shopping")}</Typography>
                         <Typography component={Link} to="/shop"
-                            sx={linkStyles}>All Products</Typography>
+                            sx={linkStyles}>{t("All Products")}</Typography>
                         <Typography component={Link} to="/#categories"
-                            sx={linkStyles}>Categories</Typography>
+                            sx={linkStyles}>{t("Categories")}</Typography>
                       </Box>
 
                     <Box>
-                        <Typography variant="h6">Account</Typography>
+                        <Typography variant="h6">{t("Account")}</Typography>
                         <Typography component={Link} to="/login"
-                            sx={linkStyles}>Sign In</Typography>
+                            sx={linkStyles}>{t("Sign In")}</Typography>
                         <Typography component={Link} to="/register"
-                            sx={linkStyles}>Create Account</Typography>
-                        <Typography sx={linkStyles}>My Orders</Typography>
+                            sx={linkStyles}>{t("Create Account")}</Typography>
+                        <Typography sx={linkStyles}>{t("My Orders")}</Typography>
                     </Box>
 
                     <Box>
-                        <Typography variant="h6">Support</Typography>
-                        <Typography sx={linkStyles}>Customer Support</Typography>
+                        <Typography variant="h6">{t("Support")}</Typography>
+                        <Typography sx={linkStyles}>{t("Customer Support")}</Typography>
                     </Box>
                     </Box>
 
@@ -80,9 +80,7 @@ export default function Footer() {
                         pt: 2,
                         borderTop: '1px solid #ffffff40'
                     }}
-                >
-                    © 2026 EverShop. All rights reserved.
-                </Typography>
+                >{t("© 2026 EverShop. All rights reserved.")}</Typography>
 
             </Container>
         </Box>

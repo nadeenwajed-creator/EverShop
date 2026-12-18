@@ -12,6 +12,12 @@
         document.documentElement.style.backgroundColor = isDark ? '#101820' : '#F5F0E8';
         document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
       } catch {}
+      try {
+        const saved = JSON.parse(localStorage.getItem('ever-shop-language'));
+        const language = saved?.state?.language === 'ar' ? 'ar' : 'en';
+        document.documentElement.lang = language;
+        document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+      } catch {}
     </script>
   </head>
   <body>

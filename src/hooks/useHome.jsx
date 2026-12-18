@@ -1,12 +1,15 @@
+import { useLanguageStore } from '../stores/useLanguageStore';
 import { useQuery } from '@tanstack/react-query';
 import axiosInstance from '../api/axiosInstance';
 
 export const useHome = () => {
+    const language = useLanguageStore(state => state.language);
 
     const getHome = async () => {
         const response = await axiosInstance.get(
             '/Home',
             {
+                language,
                 params: { limit: 4, sectionLimit: 4 }
             }
         );
@@ -69,7 +72,7 @@ export const useHome = () => {
     };
 
     return useQuery({
-        queryKey: ['Home', { limit: 4, sectionLimit: 4 }],
+        queryKey: ['Home', { limit: 4, sectionLimit: 4 }, language],
         queryFn: getHome,
         staleTime: 1000 * 60 * 5
     });

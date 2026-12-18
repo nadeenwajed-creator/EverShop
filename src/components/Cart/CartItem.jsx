@@ -1,3 +1,4 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import { Link } from 'react-router';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -6,6 +7,7 @@ import Chip from '@mui/material/Chip';
 import { useRemoveCartItem, useUpdateCartItem } from '../../hooks/useCartMutations';
 
 export default function CartItem({ item, disabled, readOnly = false }) {
+    const t = useTranslation();
     const updateItem = useUpdateCartItem();
     const removeItem = useRemoveCartItem();
     const hasDiscount = item.discount > 0;
@@ -45,28 +47,27 @@ export default function CartItem({ item, disabled, readOnly = false }) {
                             <Chip label={`-${item.discount}%`} color="success" size="small" />
                         </>
                     )}
-                    <Typography variant="caption" color="text.secondary">each</Typography>
+                    <Typography variant="caption" color="text.secondary">{t("each")}</Typography>
                 </Box>
             </Box>
             <Box sx={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2 }}>
-                {readOnly ? <Typography variant="body2">Quantity: {item.count}</Typography> : (
+                {readOnly ? <Typography variant="body2">{t("Quantity:")} {item.count}</Typography> : (
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <Button variant="outlined" size="small" aria-label={`Decrease quantity of ${item.productName}`}
+                    <Button variant="outlined" size="small" aria-label={t('Decrease quantity of {name}', { name: item.productName })}
                         disabled={disabled || item.count <= 1} onClick={() => changeQuantity(item.count - 1)}
                         sx={{ minWidth: 36 }}>{'\u2212'}</Button>
-                    <Typography aria-label={`Quantity of ${item.productName}`} sx={{ minWidth: 24, textAlign: 'center' }}>{item.count}</Typography>
-                    <Button variant="outlined" size="small" aria-label={`Increase quantity of ${item.productName}`}
+                    <Typography aria-label={t('Quantity of {name}', { name: item.productName })} sx={{ minWidth: 24, textAlign: 'center' }}>{item.count}</Typography>
+                    <Button variant="outlined" size="small" aria-label={t('Increase quantity of {name}', { name: item.productName })}
                         disabled={disabled || item.count >= Number.MAX_SAFE_INTEGER} onClick={() => changeQuantity(item.count + 1)}
                         sx={{ minWidth: 36 }}>+</Button>
                 </Box>
                 )}
-                <Typography fontWeight={600} sx={{ overflowWrap: 'anywhere' }}>
-                    Item total: {'\u20aa'}{item.totalPrice.toFixed(2)}
+                <Typography fontWeight={600} sx={{ overflowWrap: 'anywhere' }}>{t("Item total:")}{'\u20aa'}{item.totalPrice.toFixed(2)}
                 </Typography>
                 {!readOnly && <Button color="error" size="small" disabled={disabled}
-                    aria-label={`Remove ${item.productName} from cart`}
+                    aria-label={t('Remove {name} from cart', { name: item.productName })}
                     onClick={() => { if (!disabled) removeItem.mutate({ productId: item.productId }); }}>
-                    {removeItem.isPending ? 'Removing...' : 'Remove'}
+                    {removeItem.isPending ? t("Removing...") : t("Remove")}
                 </Button>}
             </Box>
         </Box>

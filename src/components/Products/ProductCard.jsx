@@ -1,3 +1,4 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import Card from '@mui/material/Card';
 import CardMedia from '@mui/material/CardMedia';
 import CardContent from '@mui/material/CardContent';
@@ -10,6 +11,7 @@ import { Link } from 'react-router';
 import { useAddToCart } from '../../hooks/useCartMutations';
 
 export default function ProductCard({ product }) {
+    const t = useTranslation();
 
     const { addToCart, isCartPending, isPending: isAdding } = useAddToCart();
     const stockValue = product.quantity;
@@ -72,9 +74,7 @@ export default function ProductCard({ product }) {
                         display: 'grid',
                         placeItems: 'center'
                     }}>
-                        <Typography color="text.secondary">
-                            No image
-                        </Typography>
+                        <Typography color="text.secondary">{t("No image")}</Typography>
                     </Box>
                 )}
 
@@ -189,7 +189,7 @@ export default function ProductCard({ product }) {
                     disableElevation
                     sx={{ mt: 1, minWidth: 0, px: { xs: 0.5, sm: 2 }, fontSize: { xs: 12, sm: 14 } }}
                 >
-                    {outOfStock ? 'Out of Stock' : isAdding ? 'Adding...' : 'Add to Cart'}
+                    {outOfStock ? t("Out of Stock") : isAdding ? t("Adding...") : t("Add to Cart")}
                 </Button>
 
             </CardContent>

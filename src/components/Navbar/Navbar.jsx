@@ -1,3 +1,4 @@
+import { useTranslation, useLanguageStore } from "../../stores/useLanguageStore";
 import { useState } from 'react';
 import { Link } from 'react-router';
 import AppBar from '@mui/material/AppBar';
@@ -25,6 +26,9 @@ import { useCart } from '../../hooks/useCart';
 import { useThemeStore } from '../../stores/useThemeStore';
 
 export default function Navbar() {
+    const t = useTranslation();
+    const language = useLanguageStore(state => state.language);
+    const setLanguage = useLanguageStore(state => state.setLanguage);
     const mode = useThemeStore(state => state.mode);
     const toggleTheme = useThemeStore(state => state.toggleTheme);
     const [menuOpen, setMenuOpen] = useState(false);
@@ -54,7 +58,7 @@ export default function Navbar() {
         >
             <Toolbar sx={{ justifyContent: 'space-between', gap: { xs: 0.5, sm: 1 }, px: { xs: 1, sm: 3 } }}>
 
-                <IconButton color="primary" aria-label="Open navigation" aria-expanded={menuOpen}
+                <IconButton color="primary" aria-label={t("Open navigation")} aria-expanded={menuOpen}
                     aria-controls={menuOpen ? 'mobile-navigation' : undefined}
                     onClick={() => setMenuOpen(true)} sx={{ display: { xs: 'inline-flex', sm: 'none' } }}>
                     <MenuIcon />
@@ -62,75 +66,83 @@ export default function Navbar() {
 
                 <Typography variant="h6" color="primary" fontWeight={700}
                     sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, flexShrink: 0,
-                        fontSize: { xs: 18, sm: 20 } }}>
+                        fontSize: { xs: 17, sm: 20 } }}>
                     <Box component="img" src="/ever-shop.svg" alt="" aria-hidden="true"
                         sx={{ width: { xs: 24, sm: 28 }, height: { xs: 24, sm: 28 }, flexShrink: 0 }} />
                     EverShop
                 </Typography>
 
                 <Box sx={{ display: { xs: 'none', sm: 'flex' }, gap: { sm: 0, md: 2 } }}>
-                   <Button component={Link} to="/"> Home </Button>
-                   <Button component={Link} to="/shop"> Shop </Button>
-                    <Button component={Link} to="/#categories">Categories</Button>
+                   <Button component={Link} to="/">{t("Home")} </Button>
+                   <Button component={Link} to="/shop">{t("Shop")} </Button>
+                    <Button component={Link} to="/#categories">{t("Categories")}</Button>
                 </Box>
 
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0, sm: 1 } }}>
+                    <IconButton size="small" color="primary"
+                        aria-label={language === 'en' ? t("Switch to Arabic") : t("Switch to English")}
+                        title={language === 'en' ? t("Switch to Arabic") : t("Switch to English")}
+                        onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
+                        sx={{ width: 28, height: 32, p: 0.5, fontSize: 11, fontWeight: 700 }}>
+                        {language.toUpperCase()}
+                    </IconButton>
                     <IconButton color="primary" size="small" onClick={toggleTheme}
-                        aria-label={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-                        title={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
+                        aria-label={mode === 'light' ? t("Switch to dark mode") : t("Switch to light mode")}
+                        title={mode === 'light' ? t("Switch to dark mode") : t("Switch to light mode")}>
                         {mode === 'light' ? <DarkModeOutlinedIcon /> : <LightModeOutlinedIcon />}
                     </IconButton>
                     <IconButton component={Link} to="/cart" color="primary"
-                        aria-label={`Shopping cart, ${cartQuantity} items`}>
+                        aria-label={t('Shopping cart, {count} items', { count: cartQuantity })}>
                         <Badge badgeContent={cartQuantity} color="primary">
                             <ShoppingBagOutlinedIcon />
                         </Badge>
                     </IconButton>
 
-                    <IconButton color="primary" aria-label="My account" aria-haspopup="menu"
+                    <IconButton color="primary" aria-label={t("My account")} aria-haspopup="menu"
                         aria-controls={accountAnchor ? 'account-menu' : undefined} aria-expanded={Boolean(accountAnchor)}
                         onClick={event => setAccountAnchor(event.currentTarget)}>
                         <PersonOutlineIcon />
                     </IconButton>
 
                     {!isAuthenticated && (
-                        <Button component={Link} to="/login" variant="outlined" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
-                            Sign In
-                        </Button>
+                        <Button component={Link} to="/login" variant="outlined" sx={{
+                            display: { xs: 'none', sm: 'inline-flex' },
+                            '@media (min-width:600px) and (max-width:699.95px)': { display: 'none' }
+                        }}>{t("Sign In")}</Button>
                     )}
                 </Box>
 
             </Toolbar>
             <Menu id="account-menu" anchorEl={accountAnchor} open={Boolean(accountAnchor)} onClose={() => setAccountAnchor(null)}>
                 {isAuthenticated ? [
-                    <MenuItem key="account" component={Link} to="/profile" onClick={() => setAccountAnchor(null)}>My Account</MenuItem>,
-                    <MenuItem key="orders" component={Link} to="/profile?section=orders" onClick={() => setAccountAnchor(null)}>My Orders</MenuItem>,
-                    <MenuItem key="logout" onClick={handleLogout}>Logout</MenuItem>
+                    <MenuItem key="account" component={Link} to="/profile" onClick={() => setAccountAnchor(null)}>{t("My Account")}</MenuItem>,
+                    <MenuItem key="orders" component={Link} to="/profile?section=orders" onClick={() => setAccountAnchor(null)}>{t("My Orders")}</MenuItem>,
+                    <MenuItem key="logout" onClick={handleLogout}>{t("Logout")}</MenuItem>
                 ] : [
-                    <MenuItem key="login" component={Link} to="/login" onClick={() => setAccountAnchor(null)}>Sign In</MenuItem>,
-                    <MenuItem key="register" component={Link} to="/register" onClick={() => setAccountAnchor(null)}>Create Account</MenuItem>
+                    <MenuItem key="login" component={Link} to="/login" onClick={() => setAccountAnchor(null)}>{t("Sign In")}</MenuItem>,
+                    <MenuItem key="register" component={Link} to="/register" onClick={() => setAccountAnchor(null)}>{t("Create Account")}</MenuItem>
                 ]}
             </Menu>
             <Drawer open={menuOpen && isMobile} onClose={() => setMenuOpen(false)}
                 sx={{ display: { xs: 'block', sm: 'none' } }}
                 slotProps={{ paper: { sx: { width: 280, maxWidth: '85vw' } } }}>
-                <Box id="mobile-navigation" component="nav" aria-label="Main navigation">
+                <Box id="mobile-navigation" component="nav" aria-label={t("Main navigation")}>
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: 2 }}>
                         <Typography variant="h6" color="primary" fontWeight={700}>EverShop</Typography>
-                        <IconButton aria-label="Close navigation" onClick={() => setMenuOpen(false)}><CloseIcon /></IconButton>
+                        <IconButton aria-label={t("Close navigation")} onClick={() => setMenuOpen(false)}><CloseIcon /></IconButton>
                     </Box>
                     <List>
                         {[
-                            { label: 'Home', to: '/' },
-                            { label: 'Shop', to: '/shop' },
-                            { label: 'Categories', to: '/#categories' },
-                            { label: 'Shopping Cart', to: '/cart' },
+                            { label: t("Home"), to: '/' },
+                            { label: t("Shop"), to: '/shop' },
+                            { label: t("Categories"), to: '/#categories' },
+                            { label: t("Shopping Cart"), to: '/cart' },
                             ...(isAuthenticated ? [
-                                { label: 'My Account', to: '/profile' },
-                                { label: 'My Orders', to: '/profile?section=orders' }
+                                { label: t("My Account"), to: '/profile' },
+                                { label: t("My Orders"), to: '/profile?section=orders' }
                             ] : [
-                                { label: 'Sign In', to: '/login' },
-                                { label: 'Create Account', to: '/register' }
+                                { label: t("Sign In"), to: '/login' },
+                                { label: t("Create Account"), to: '/register' }
                             ])
                         ].map(item => (
                             <ListItemButton key={item.to} component={Link} to={item.to} onClick={() => setMenuOpen(false)}>
@@ -139,7 +151,7 @@ export default function Navbar() {
                         ))}
                         {isAuthenticated && (
                             <ListItemButton component="button" onClick={handleLogout} sx={{ width: '100%' }}>
-                                <ListItemText primary="Logout" />
+                                <ListItemText primary={t('Logout')} />
                             </ListItemButton>
                         )}
                     </List>

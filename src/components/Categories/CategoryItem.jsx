@@ -1,3 +1,4 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import CardContent from '@mui/material/CardContent';
@@ -7,6 +8,7 @@ import Box from '@mui/material/Box';
 import { Link } from 'react-router';
 
 export default function CategoryItem({ category }) {
+    const t = useTranslation();
 
     return (
         <Card
@@ -39,7 +41,7 @@ export default function CategoryItem({ category }) {
                         <CardMedia
                             component="img"
                             image={category.image || '/ever-shop.svg'}
-                            alt={category.image ? category.name : 'No image available'}
+                            alt={category.image ? category.name : t("No image available")}
                             onError={(event) => {
                                 if (event.currentTarget.getAttribute('src') !== '/ever-shop.svg') {
                                     event.currentTarget.src = '/ever-shop.svg';

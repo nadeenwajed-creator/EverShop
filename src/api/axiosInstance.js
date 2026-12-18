@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { getValidToken, useAuthStore } from '../stores/useAuthStore.js';
+import { useLanguageStore } from '../stores/useLanguageStore.js';
 
 const baseURL = 'https://knowledgeshop.runasp.net/api';
 
@@ -22,6 +23,9 @@ function isApiRequest(config) {
 }
 
 axiosInstance.interceptors.request.use(config => {
+    if (isApiRequest(config)) {
+        config.headers.set('Accept-Language', config.language || useLanguageStore.getState().language);
+    }
     config.headers.delete('Authorization');
     if (config.requiresAuth !== true) return config;
 

@@ -1,3 +1,4 @@
+import { useTranslation } from '../stores/useLanguageStore';
 import { useState } from 'react';
 import { useParams, Link } from 'react-router';
 
@@ -19,6 +20,7 @@ import { useAddReview } from '../hooks/useAddReview';
 import { useAuthStore } from '../stores/useAuthStore';
 
 export default function ProductDetails() {
+    const t = useTranslation();
 
     const { id } = useParams();
 
@@ -36,9 +38,7 @@ export default function ProductDetails() {
     if (isError || !product) {
         return (
             <Container sx={{ py: 4 }}>
-                <Alert severity="error">
-                    Failed to load product details.
-                </Alert>
+                <Alert severity="error">{t("Failed to load product details.")}</Alert>
             </Container>
         );
     }
@@ -49,6 +49,7 @@ export default function ProductDetails() {
 }
 
 function ProductContent({ product, productId }) {
+    const t = useTranslation();
 
     const sessionId = useAuthStore(state => state.sessionId);
 
@@ -77,9 +78,7 @@ function ProductContent({ product, productId }) {
         <Container maxWidth="lg" sx={{ py: 4 }}>
 
             <Button component={Link} to="/shop"
-                sx={{ mb: 3 }}>
-                ← Back to Shop
-            </Button>
+                sx={{ mb: 3 }}>{t("← Back to Shop")}</Button>
 
             <Box sx={{
                 display: 'grid',
@@ -124,9 +123,7 @@ function ProductContent({ product, productId }) {
                                 }}
                             />
                         ) : (
-                            <Typography color="text.secondary">
-                                No image available
-                            </Typography>
+                            <Typography color="text.secondary">{t("No image available")}</Typography>
                         )}
 
                     </Box>
@@ -144,7 +141,7 @@ function ProductContent({ product, productId }) {
                                 component="button"
                                 type="button"
                                 key={index}
-                                aria-label={`View image ${index + 1}`}
+                                aria-label={t('View image {number}', { number: index + 1 })}
                                 onClick={() => setSelectedImage(image)}
                                 sx={{
                                     width: 72,
@@ -217,8 +214,7 @@ function ProductContent({ product, productId }) {
 
                         <Typography variant="body2"
                             color="text.secondary">
-                            ({reviews.length} reviews)
-                        </Typography>
+                            ({reviews.length} {t("reviews)")}</Typography>
 
                     </Box>
 
@@ -260,17 +256,15 @@ function ProductContent({ product, productId }) {
 
                     <Chip
                         label={inStock
-                            ? `In Stock — ${product.quantity} available`
-                            : 'Out of Stock'}
+                            ? t('In Stock — {count} available', { count: product.quantity })
+                            : t("Out of Stock")}
                         color={inStock ? 'success' : 'error'}
                         size="small"
                     />
 
                     <Divider sx={{ my: 3 }} />
 
-                    <Typography variant="h6" sx={{ mb: 1 }}>
-                        Description
-                    </Typography>
+                    <Typography variant="h6" sx={{ mb: 1 }}>{t("Description")}</Typography>
 
                     <Typography
                         variant="body2"
@@ -282,9 +276,7 @@ function ProductContent({ product, productId }) {
 
                     <Divider sx={{ my: 3 }} />
 
-                    <Typography fontWeight={600}>
-                        Quantity
-                    </Typography>
+                    <Typography fontWeight={600}>{t("Quantity")}</Typography>
 
                     <Box sx={{
                         display: 'flex',
@@ -323,7 +315,7 @@ function ProductContent({ product, productId }) {
                         onClick={() => addToCart(productId, quantity, product.quantity)}
                         disableElevation
                     >
-                        {inStock ? isAdding ? 'Adding...' : 'Add to Cart' : 'Out of Stock'}
+                        {inStock ? isAdding ? t("Adding...") : t("Add to Cart") : t("Out of Stock")}
                     </Button>
 
                 </Box>
@@ -340,15 +332,12 @@ function ProductContent({ product, productId }) {
                 p: { xs: 2.5, md: 4 }
             }}>
 
-                <Typography variant="h5" sx={{ mb: 3 }}>
-                    Customer Reviews ({reviews.length})
+                <Typography variant="h5" sx={{ mb: 3 }}>{t("Customer Reviews (")}{reviews.length})
                 </Typography>
 
                 {reviews.length === 0 ? (
 
-                    <Alert severity="info">
-                        No reviews yet.
-                    </Alert>
+                    <Alert severity="info">{t("No reviews yet.")}</Alert>
 
                 ) : (
 
@@ -357,7 +346,7 @@ function ProductContent({ product, productId }) {
                         <Box key={index} sx={{ mb: 2 }}>
 
                             <Typography fontWeight={600}>
-                                {review.userName}
+                                {review.userName || t('Customer')}
                             </Typography>
 
                             <Rating
@@ -395,6 +384,7 @@ function ProductContent({ product, productId }) {
 }
 
 function ReviewForm({ productId }) {
+    const t = useTranslation();
     const isAuthenticated = useAuthStore(state => state.isAuthenticated);
     const review = useAddReview(productId);
     const [rating, setRating] = useState(0);
@@ -421,27 +411,25 @@ function ReviewForm({ productId }) {
     };
 
     if (!isAuthenticated) return <Alert severity="info" action={
-        <Button component={Link} to="/login" color="inherit" size="small">Sign In</Button>
-    }>Sign in to add a review.</Alert>;
+        <Button component={Link} to="/login" color="inherit" size="small">{t("Sign In")}</Button>
+    }>{t("Sign in to add a review.")}</Alert>;
 
     return (
         <Box component="form" noValidate onSubmit={onSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2, maxWidth: 640 }}>
-            <Typography variant="h6">Add a Review</Typography>
-            <Typography variant="body2" color="text.secondary">
-                Reviews are available to eligible customers. The store checks purchase and order approval requirements.
-            </Typography>
-            {review.errorMessage && <Alert severity="error" sx={{ overflowWrap: 'anywhere' }}>{review.errorMessage}</Alert>}
+            <Typography variant="h6">{t("Add a Review")}</Typography>
+            <Typography variant="body2" color="text.secondary">{t("Reviews are available to eligible customers. The store checks purchase and order approval requirements.")}</Typography>
+            {review.errorMessage && <Alert severity="error" sx={{ overflowWrap: 'anywhere' }}>{t(review.errorMessage)}</Alert>}
             <Box>
-                <Typography id="review-rating-label" sx={{ mb: 0.5 }}>Your Rating</Typography>
+                <Typography id="review-rating-label" sx={{ mb: 0.5 }}>{t("Your Rating")}</Typography>
                 <Rating name="review-rating" aria-labelledby="review-rating-label" value={rating} precision={1} max={5}
                     disabled={review.isPending} onChange={(_event, value) => setRating(value)} />
-                {errors.rating && <FormHelperText error>{errors.rating}</FormHelperText>}
+                {errors.rating && <FormHelperText error>{t(errors.rating)}</FormHelperText>}
             </Box>
-            <TextField label="Comment" value={comment} onChange={event => setComment(event.target.value)}
+            <TextField label={t("Comment")} value={comment} onChange={event => setComment(event.target.value)}
                 fullWidth multiline minRows={3} disabled={review.isPending}
-                error={!!errors.comment} helperText={errors.comment} />
+                error={!!errors.comment} helperText={t(t(errors.comment))} />
             <Button type="submit" variant="contained" disableElevation disabled={review.isPending} sx={{ alignSelf: 'flex-start' }}>
-                {review.isPending ? 'Submitting...' : 'Submit Review'}
+                {review.isPending ? t("Submitting...") : t("Submit Review")}
             </Button>
         </Box>
     );

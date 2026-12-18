@@ -1,8 +1,10 @@
 import { createTheme } from '@mui/material/styles';
+import { translate as t } from './stores/useLanguageStore.js';
 
-export default function getTheme(mode = 'light') {
+export default function getTheme(mode = 'light', direction = 'ltr') {
     const isDark = mode === 'dark';
     return createTheme({
+        direction,
         palette: {
             mode: isDark ? 'dark' : 'light',
             primary: {
@@ -49,6 +51,32 @@ export default function getTheme(mode = 'light') {
             borderRadius: 12,
         },
         components: {
+            MuiTextField: {
+                defaultProps: {
+                    slotProps: {
+                        htmlInput: ownerState => ({
+                            dir: ['email', 'password', 'url', 'tel', 'number'].includes(ownerState.type)
+                                || /email|password|code|phone/i.test(ownerState.name || '') ? 'ltr' : 'auto'
+                        })
+                    }
+                }
+            },
+            MuiInputBase: { styleOverrides: { input: { textAlign: 'start' } } },
+            MuiRating: {
+                defaultProps: {
+                    emptyLabelText: t('No rating'),
+                    getLabelText: count => t('{count} Stars', { count })
+                }
+            },
+            MuiPagination: {
+                defaultProps: {
+                    getItemAriaLabel: (type, number) => {
+                        if (type === 'page') return t('Go to page {number}', { number });
+                        const labels = { first: 'Go to first page', last: 'Go to last page', next: 'Go to next page', previous: 'Go to previous page' };
+                        return t(labels[type]);
+                    }
+                }
+            },
             MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
             MuiButtonBase: {
                 styleOverrides: {

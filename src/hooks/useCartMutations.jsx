@@ -1,3 +1,4 @@
+import { translate as t } from '../stores/useLanguageStore';
 import { useIsMutating, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import axios from 'axios';
@@ -50,7 +51,7 @@ function useCartMutation(operation, request, successMessage) {
         },
         onSuccess: async () => {
             if (useAuthStore.getState().sessionId !== sessionId) return;
-            toast.success(successMessage);
+            toast.success(t(successMessage));
             await queryClient.cancelQueries({ queryKey: ['Cart', sessionId] });
             if (useAuthStore.getState().sessionId !== sessionId) return;
             await queryClient.invalidateQueries({ queryKey: ['Cart', sessionId] });
@@ -59,12 +60,12 @@ function useCartMutation(operation, request, successMessage) {
             if (axios.isCancel(error) || error.code === 'ERR_CART_BUSY') return;
             if (!useAuthStore.getState().isAuthenticated
                 && (error.code === 'ERR_AUTH_REQUIRED' || error.response?.status === 401)) {
-                toast.error(getCartError(error));
+                toast.error(t(getCartError(error)));
                 navigate('/login');
                 return;
             }
             if (useAuthStore.getState().sessionId !== sessionId) return;
-            toast.error(getCartError(error));
+            toast.error(t(getCartError(error)));
         }
     });
 }

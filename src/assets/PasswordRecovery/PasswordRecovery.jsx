@@ -1,3 +1,4 @@
+import { useTranslation } from '../../stores/useLanguageStore';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import Box from '@mui/material/Box';
@@ -14,6 +15,7 @@ const screens = {
 };
 
 export default function PasswordRecovery() {
+    const t = useTranslation();
     const navigate = useNavigate();
     const location = useLocation();
     const [recovery, setRecovery] = useState({ email: '', code: '' });
@@ -59,8 +61,7 @@ export default function PasswordRecovery() {
             if (controller.signal.aborted) return false;
 
             if (action === 'reset') {
-                setRecovery({ email: '', code: '' });
-                navigate('/login', { replace: true, state: { passwordReset: true } });
+                await navigate('/login', { replace: true, state: { passwordReset: true } });
             } else {
                 setRecovery({ email: action === 'send' ? values.email : recovery.email, code: '' });
                 setCooldown(30);
@@ -105,32 +106,27 @@ export default function PasswordRecovery() {
                 <Box sx={{ p: { xs: 3, sm: 3, md: 5 }, minWidth: 0 }}>
                     <Box sx={{ mb: 3 }}>
                         <Button component={Link} to="/login" size="small" sx={{ p: 0 }}>
-                            {'\u2190'} Back to Sign In
-                        </Button>
+                            {t('←')} {t("Back to Sign In")}</Button>
                     </Box>
                     <Typography variant="overline" sx={{
                         display: 'block', fontSize: '11px', fontWeight: 600, letterSpacing: '1.5px',
                         color: 'text.secondary', mb: 0.5
-                    }}>
-                        Password Recovery
-                    </Typography>
+                    }}>{t("Password Recovery")}</Typography>
                     <Typography variant="h4" sx={{
                         fontSize: { xs: '23px', sm: '23px', md: '28px' }, fontWeight: 700, mb: 3
                     }}>
-                        {screen.title}
+                        {t(screen.title)}
                     </Typography>
                     <Typography variant="body2" sx={{ mb: 3 }}>
-                        {screen.description}
+                        {t(screen.description)}
                     </Typography>
                     {feedback?.key === location.key && (
                         <Alert severity={feedback.severity} sx={{ mb: 2, overflowWrap: 'anywhere' }}>
-                            {feedback.message}
+                            {t(feedback.message)}
                         </Alert>
                     )}
                     {location.state?.recoveryRestarted && (
-                        <Alert severity="info" sx={{ mb: 2 }}>
-                            Enter your email to start a new recovery request.
-                        </Alert>
+                        <Alert severity="info" sx={{ mb: 2 }}>{t("Enter your email to start a new recovery request.")}</Alert>
                     )}
                     <Outlet context={{ recovery, setRecovery, submitRecovery, busy, cooldown }} />
                 </Box>
@@ -138,7 +134,9 @@ export default function PasswordRecovery() {
                     bgcolor: 'brand.main', color: 'white', display: { xs: 'none', sm: 'flex' },
                     flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
                     p: { sm: 2, md: 4 }, pl: { sm: 5, md: 7 },
-                    clipPath: 'polygon(10% 0, 100% 0, 100% 100%, 0 100%)'
+                    clipPath: theme => theme.direction === 'rtl'
+                        ? 'polygon(0 0, 90% 0, 100% 100%, 0 100%)'
+                        : 'polygon(10% 0, 100% 0, 100% 100%, 0 100%)'
                 }}>
                     <Typography sx={{
                         fontSize: { sm: '23px', md: '30px' }, fontWeight: 700,
@@ -151,19 +149,13 @@ export default function PasswordRecovery() {
                     <Typography sx={{
                         mt: 1.5, color: 'secondary.main', fontSize: { sm: '9px', md: '10px' },
                         letterSpacing: '2px', fontWeight: 500
-                    }}>
-                        DISCOVER. SHOP. ENJOY.
-                    </Typography>
+                    }}>{t("DISCOVER. SHOP. ENJOY.")}</Typography>
                     <Typography sx={{
                         fontSize: { sm: '22px', md: '30px' }, fontWeight: 600, lineHeight: 1.3, mt: 3, mb: 2
-                    }}>
-                        Shop smarter.<br />Live better.
-                    </Typography>
+                    }}>{t("Shop smarter.")}<br />{t("Live better.")}</Typography>
                     <Typography sx={{
                         fontSize: { sm: '12px', md: '13px' }, lineHeight: 1.7, maxWidth: 280, opacity: 0.9
-                    }}>
-                        Your everyday essentials, all in one place.
-                    </Typography>
+                    }}>{t("Your everyday essentials, all in one place.")}</Typography>
                 </Box>
             </Box>
         </Box>

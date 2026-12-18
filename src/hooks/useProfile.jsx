@@ -1,3 +1,4 @@
+import { translate as t, useLanguageStore } from "../stores/useLanguageStore";
 import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import { toast } from 'react-toastify';
@@ -5,15 +6,16 @@ import axiosInstance from '../api/axiosInstance';
 import { useAuthStore } from '../stores/useAuthStore';
 
 export function useProfile() {
+    const language = useLanguageStore(state => state.language);
     const isAuthenticated = useAuthStore(state => state.isAuthenticated);
     const sessionId = useAuthStore(state => state.sessionId);
     return useQuery({
-        queryKey: ['Profile', sessionId],
+        queryKey: ['Profile', sessionId, language],
         enabled: isAuthenticated,
         retry: false,
         gcTime: 0,
         queryFn: async ({ signal }) => {
-            const response = await axiosInstance.get('/Profile', { requiresAuth: true, authSessionId: sessionId, signal });
+            const response = await axiosInstance.get('/Profile', { language, requiresAuth: true, authSessionId: sessionId, signal });
             checkProfileResponse(response);
             const data = response.data;
             if (!data || typeof data.email !== 'string' || !data.email.trim()) {
@@ -73,11 +75,11 @@ function useProfileMutation(endpoint, successMessage) {
         },
         onSuccess: async () => {
             if (useAuthStore.getState().sessionId !== sessionId) return;
-            toast.success(successMessage);
-            await queryClient.invalidateQueries({ queryKey: ['Profile', sessionId], exact: true });
+            toast.success(t(successMessage));
+            await queryClient.invalidateQueries({ queryKey: ['Profile', sessionId] });
         },
         onError: error => {
-            if (!axios.isCancel(error) && useAuthStore.getState().sessionId === sessionId) toast.error(getProfileError(error));
+            if (!axios.isCancel(error) && useAuthStore.getState().sessionId === sessionId) toast.error(t(getProfileError(error)));
         }
     });
     return { ...mutation, busy };
