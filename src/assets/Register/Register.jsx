@@ -140,7 +140,7 @@ export default function Register() {
             }}>
 
                 <Box sx={{
-                    bgcolor: 'primary.main',
+                    bgcolor: 'brand.main',
                     color: 'white',
                     display: { xs: 'none', sm: 'flex' },
                     order: { sm: 1 },

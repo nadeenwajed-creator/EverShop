@@ -46,7 +46,7 @@ export default function MyOrders({ orders, onRetry, isFetching }) {
                 </Table>
             </Box>
             <Box sx={{ display: { xs: 'grid', md: 'none' }, gap: 2 }}>
-                {orders.map(order => <Box key={order.id} sx={{ p: 2, border: '1px solid #D9D2C5', borderRadius: '12px', minWidth: 0, overflowWrap: 'anywhere' }}>
+                {orders.map(order => <Box key={order.id} sx={{ p: 2, border: 1, borderColor: 'border.main', borderRadius: '12px', minWidth: 0, overflowWrap: 'anywhere' }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', alignItems: 'center', gap: 1, mb: 2 }}>
                         <Typography fontWeight={700}>Order #{order.id}</Typography>
                         <OrderStatus status={order.status} />

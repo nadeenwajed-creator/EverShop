@@ -29,7 +29,7 @@ export default function ProductCard({ product }) {
                 minWidth: 0,
                 overflowWrap: 'anywhere',
                 borderRadius: '16px',
-                borderColor: '#D9D2C5',
+                borderColor: 'border.main',
                 display: 'flex',
                 flexDirection: 'column'
             }}

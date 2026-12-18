@@ -135,7 +135,7 @@ export default function PasswordRecovery() {
                     <Outlet context={{ recovery, setRecovery, submitRecovery, busy, cooldown }} />
                 </Box>
                 <Box sx={{
-                    bgcolor: 'primary.main', color: 'white', display: { xs: 'none', sm: 'flex' },
+                    bgcolor: 'brand.main', color: 'white', display: { xs: 'none', sm: 'flex' },
                     flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
                     p: { sm: 2, md: 4 }, pl: { sm: 5, md: 7 },
                     clipPath: 'polygon(10% 0, 100% 0, 100% 100%, 0 100%)'

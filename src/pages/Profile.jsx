@@ -38,7 +38,7 @@ export default function Profile() {
                                 disableElevation disabled={busy} aria-current={section === key ? 'page' : undefined}
                                 onClick={() => setSearchParams({ section: key })} sx={{ justifyContent: 'flex-start' }}>{label}</Button>)}
                         </Box>
-                        <Box sx={{ bgcolor: 'background.paper', border: '1px solid #D9D2C5', borderRadius: '16px', p: { xs: 2, md: 3 }, minWidth: 0 }}>
+                        <Box sx={{ bgcolor: 'background.paper', border: 1, borderColor: 'border.main', borderRadius: '16px', p: { xs: 2, md: 3 }, minWidth: 0 }}>
                             <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>{sections[section]}</Typography>
                             {section === 'personal' && <>
                                 <Box sx={{ display: 'grid', gap: 2, mb: 3, overflowWrap: 'anywhere' }}>

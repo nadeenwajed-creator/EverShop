@@ -31,7 +31,7 @@ export default function BannerSlider({ banners }) {
                 sx={{
                 display: 'block',
                 bgcolor: 'background.paper',
-                border: '1px solid #D9D2C5',
+                border: 1, borderColor: 'border.main',
                 borderRadius: '16px',
                 overflow: 'hidden'
             }}>

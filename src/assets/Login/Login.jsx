@@ -265,7 +265,7 @@ export default function Login() {
                 </Box>
 
                 <Box sx={{
-                    bgcolor: 'primary.main',
+                    bgcolor: 'brand.main',
                     color: 'white',
                     display: { xs: 'none', sm: 'flex' },
                     flexDirection: 'column',

@@ -1,3 +1,13 @@
 body {
     margin: 0;
 }
+
+body, .MuiBox-root {
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body, .MuiBox-root {
+        transition: none;
+    }
+}

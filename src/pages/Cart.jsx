@@ -48,7 +48,7 @@ export default function Cart() {
                     <Button color="inherit" size="small" disabled={isFetching} onClick={() => refetch()}>Retry</Button>
                 }>{getCartError(error)}</Alert>
             ) : empty ? (
-                <Box sx={{ textAlign: 'center', bgcolor: 'background.paper', borderRadius: '16px', border: '1px solid #D9D2C5', p: { xs: 3, md: 6 } }}>
+                <Box sx={{ textAlign: 'center', bgcolor: 'background.paper', borderRadius: '16px', border: 1, borderColor: 'border.main', p: { xs: 3, md: 6 } }}>
                     <Typography variant="h6" sx={{ mb: 2 }}>Your cart is empty.</Typography>
                     <Button component={Link} to="/shop" variant="contained" disableElevation>Continue Shopping</Button>
                 </Box>

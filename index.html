@@ -5,6 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="/ever-shop.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EverShop</title>
+    <script>
+      try {
+        const saved = JSON.parse(localStorage.getItem('ever-shop-theme'));
+        const isDark = saved?.state?.mode === 'dark';
+        document.documentElement.style.backgroundColor = isDark ? '#101820' : '#F5F0E8';
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

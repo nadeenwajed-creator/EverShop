@@ -15,7 +15,7 @@ export default function CategoryItem({ category }) {
                 borderRadius: '16px',
                 height: '100%',
                 minWidth: 0,
-                borderColor: '#D9D2C5'
+                borderColor: 'border.main'
             }}
         >
 

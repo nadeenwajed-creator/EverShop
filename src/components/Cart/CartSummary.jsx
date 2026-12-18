@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 
 export default function CartSummary({ totals, showCheckoutButton = true, checkoutDisabled = false }) {
     return (
-        <Box sx={{ bgcolor: 'background.paper', border: '1px solid #D9D2C5', borderRadius: '16px', p: { xs: 2, md: 3 }, minWidth: 0 }}>
+        <Box sx={{ bgcolor: 'background.paper', border: 1, borderColor: 'border.main', borderRadius: '16px', p: { xs: 2, md: 3 }, minWidth: 0 }}>
             <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>Order Summary</Typography>
             {totals ? (
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>

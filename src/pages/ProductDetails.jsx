@@ -98,7 +98,7 @@ function ProductContent({ product, productId }) {
 
                     <Box sx={{
                         bgcolor: 'background.paper',
-                        border: '1px solid #D9D2C5',
+                        border: 1, borderColor: 'border.main',
                         borderRadius: '16px',
                         height: { xs: 280, md: 400 },
                         p: 3,
@@ -153,9 +153,8 @@ function ProductContent({ product, productId }) {
                                     cursor: 'pointer',
                                     bgcolor: 'background.paper',
                                     borderRadius: '8px',
-                                    border: selectedImage === image
-                                        ? '2px solid #0D5556'
-                                        : '1px solid #D9D2C5'
+                                    border: selectedImage === image ? 2 : 1,
+                                    borderColor: selectedImage === image ? 'primary.main' : 'border.main'
                                 }}
                             >
 
@@ -187,7 +186,7 @@ function ProductContent({ product, productId }) {
 
                 <Box sx={{
                     bgcolor: 'background.paper',
-                    border: '1px solid #D9D2C5',
+                    border: 1, borderColor: 'border.main',
                     borderRadius: '16px',
                     p: { xs: 2.5, md: 4 },
                     overflowWrap: 'anywhere'
@@ -335,7 +334,7 @@ function ProductContent({ product, productId }) {
 
             <Box sx={{
                 bgcolor: 'background.paper',
-                border: '1px solid #D9D2C5',
+                border: 1, borderColor: 'border.main',
                 borderRadius: '16px',
                 mt: 4,
                 p: { xs: 2.5, md: 4 }

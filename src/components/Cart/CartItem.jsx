@@ -19,7 +19,7 @@ export default function CartItem({ item, disabled, readOnly = false }) {
         <Box sx={{
             display: 'grid', gridTemplateColumns: { xs: '64px minmax(0, 1fr)', sm: `${readOnly ? 64 : 96}px minmax(0, 1fr)` },
             gap: { xs: 1.5, sm: 2 }, p: readOnly ? 0 : { xs: 2, sm: 2.5 }, minWidth: 0,
-            bgcolor: 'background.paper', border: readOnly ? 'none' : '1px solid #D9D2C5', borderRadius: readOnly ? 0 : '16px'
+            bgcolor: 'background.paper', border: readOnly ? 0 : 1, borderColor: 'border.main', borderRadius: readOnly ? 0 : '16px'
         }}>
             <Box component={Link} to={`/products/${item.productId}`} sx={{ alignSelf: 'start' }}>
                 <Box component="img" src={item.productImage || '/ever-shop.svg'} alt={item.productName}

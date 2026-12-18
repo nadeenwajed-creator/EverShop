@@ -102,14 +102,14 @@ export default function Checkout() {
                     <Button color="inherit" size="small" disabled={isFetching || busy} onClick={() => refetch()}>Retry</Button>
                 }>{getCartError(error)}</Alert>
             ) : cart.items.length === 0 ? (
-                <Box sx={{ textAlign: 'center', bgcolor: 'background.paper', borderRadius: '16px', border: '1px solid #D9D2C5', p: { xs: 3, md: 6 } }}>
+                <Box sx={{ textAlign: 'center', bgcolor: 'background.paper', borderRadius: '16px', border: 1, borderColor: 'border.main', p: { xs: 3, md: 6 } }}>
                     <Typography variant="h6" sx={{ mb: 2 }}>Your cart is empty.</Typography>
                     <Button component={Link} to="/shop" variant="contained" disableElevation>Continue Shopping</Button>
                 </Box>
             ) : (
                 <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 2fr) minmax(0, 1fr)' }, gap: 3, alignItems: 'start' }}>
                     <Box component="form" noValidate onSubmit={handleSubmit(onSubmit)} sx={{
-                        bgcolor: 'background.paper', border: '1px solid #D9D2C5', borderRadius: '16px',
+                        bgcolor: 'background.paper', border: 1, borderColor: 'border.main', borderRadius: '16px',
                         p: { xs: 2, md: 3 }, minWidth: 0
                     }}>
                         <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>Review Your Items</Typography>

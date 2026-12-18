@@ -17,11 +17,16 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useCart } from '../../hooks/useCart';
+import { useThemeStore } from '../../stores/useThemeStore';
 
 export default function Navbar() {
+    const mode = useThemeStore(state => state.mode);
+    const toggleTheme = useThemeStore(state => state.toggleTheme);
     const [menuOpen, setMenuOpen] = useState(false);
     const [accountAnchor, setAccountAnchor] = useState(null);
     const isMobile = useMediaQuery('(max-width:599.95px)');
@@ -44,7 +49,7 @@ export default function Navbar() {
                 bgcolor: 'background.paper',
                 color: 'text.primary',
                 boxShadow: 'none',
-                borderBottom: '1px solid #D9D2C5'
+                borderBottom: 1, borderColor: 'border.main'
             }}
         >
             <Toolbar sx={{ justifyContent: 'space-between', gap: { xs: 0.5, sm: 1 }, px: { xs: 1, sm: 3 } }}>
@@ -70,6 +75,11 @@ export default function Navbar() {
                 </Box>
 
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0, sm: 1 } }}>
+                    <IconButton color="primary" size="small" onClick={toggleTheme}
+                        aria-label={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                        title={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
+                        {mode === 'light' ? <DarkModeOutlinedIcon /> : <LightModeOutlinedIcon />}
+                    </IconButton>
                     <IconButton component={Link} to="/cart" color="primary"
                         aria-label={`Shopping cart, ${cartQuantity} items`}>
                         <Badge badgeContent={cartQuantity} color="primary">

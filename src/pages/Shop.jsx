@@ -162,7 +162,7 @@ export default function Shop() {
     const filterPanel = (
         <Box sx={{
             bgcolor: 'background.paper',
-            border: isDesktop ? '1px solid #D9D2C5' : 'none',
+            border: isDesktop ? 1 : 0, borderColor: 'border.main',
             borderRadius: isDesktop ? '16px' : 0,
             p: 2.5,
             flex: 1, minHeight: 0, overflowY: 'auto'
@@ -453,7 +453,7 @@ export default function Shop() {
                     <Box role="dialog" aria-labelledby="shop-filter-title"
                         sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
                         {filterPanel}
-                        <Box sx={{ p: 2, borderTop: '1px solid #D9D2C5' }}>
+                        <Box sx={{ p: 2, borderTop: 1, borderColor: 'border.main' }}>
                             <Button fullWidth variant="contained" disableElevation disabled={invalidPrice}
                                 onClick={() => setFiltersOpen(false)}>Apply Filters</Button>
                         </Box>

@@ -14,7 +14,7 @@ export default function Footer() {
         <Box
             component="footer"
             sx={{
-                bgcolor: 'primary.main',
+                bgcolor: 'brand.main',
                 color: 'white',
                 py: { xs: 3, md: 5 }
             }}
