@@ -125,7 +125,7 @@ export default function Register() {
             p: { xs: 2, sm: 3, md: 4 }
         }}>
 
-            <Box sx={{
+            <Box className="auth-card" sx={{
                 width: '100%',
                 maxWidth: { xs: 460, sm: 960 },
                 display: 'grid',

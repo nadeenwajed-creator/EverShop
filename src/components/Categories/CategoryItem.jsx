@@ -15,14 +15,19 @@ export default function CategoryItem({ category }) {
                 borderRadius: '16px',
                 height: '100%',
                 minWidth: 0,
-                borderColor: 'border.main'
+                borderColor: 'border.main',
+                transition: 'transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease',
+                '@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)': {
+                    '&:hover': { transform: 'translateY(-2px)', boxShadow: 2 }
+                },
+                '@media (prefers-reduced-motion: reduce)': { transition: 'none' }
             }}
         >
 
             <CardActionArea
                 component={Link}
                 to={`/shop?categoryId=${category.id}`}
-                sx={{ height: '100%' }}
+                sx={{ height: '100%', '&.Mui-focusVisible': { outlineOffset: -2 } }}
             >
 
                 <Box sx={{

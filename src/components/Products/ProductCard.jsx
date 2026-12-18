@@ -31,7 +31,13 @@ export default function ProductCard({ product }) {
                 borderRadius: '16px',
                 borderColor: 'border.main',
                 display: 'flex',
-                flexDirection: 'column'
+                flexDirection: 'column',
+                position: 'relative',
+                transition: 'transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease',
+                '@media (hover: hover) and (prefers-reduced-motion: no-preference)': {
+                    '&:hover': { transform: 'translateY(-4px)', boxShadow: 6, zIndex: 1 }
+                },
+                '@media (prefers-reduced-motion: reduce)': { transition: 'none' }
             }}
         >
 

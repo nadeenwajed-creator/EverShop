@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router';
 import Box from '@mui/material/Box';
 import Navbar from '../components/Navbar/Navbar';
 import Footer from '../components/Footer/Footer';
+import BackToTop from '../components/BackToTop';
 
 export default function MainLayout() {
     const { pathname, hash, key } = useLocation();
@@ -28,6 +29,7 @@ export default function MainLayout() {
             </Box>
 
             <Footer />
+            <BackToTop />
         </Box>
     );
 }

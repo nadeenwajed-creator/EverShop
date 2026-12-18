@@ -6,8 +6,21 @@ body, .MuiBox-root {
     transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
+.auth-card {
+    animation: auth-card-fade 240ms ease;
+}
+
+@keyframes auth-card-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     body, .MuiBox-root {
         transition: none;
+    }
+
+    .auth-card {
+        animation: none;
     }
 }
